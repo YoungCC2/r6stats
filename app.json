@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/data/data",
+    "pages/stata/stata",
+    "pages/index/index",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#181b1f",
+    "navigationBarTitleText": "xxx",
+    "navigationBarTextStyle": "white"
+  }
+}

@@ -1,0 +1,71 @@
+/* pages/stata/stata.wxss */
+ .zan-col {
+  /* background-color: #39a9ed; */
+  font-size: 12px;
+  color: #000;
+  padding: 15rpx 0;
+}
+
+.zan-col:nth-child(even) {
+  /* background-color: #66c6f2; */
+} 
+
+.data-panel{
+  background-color: rgba(234, 178, 36,0.8);
+  padding: 25rpx 18rpx 18rpx 18rpx;
+}
+.panel-header{
+  border-left: 12rpx solid #66c6f2;
+  padding: 0 8rpx;
+}
+.panel-content{
+  padding: 15rpx 15rpx;
+}
+/*  */
+.data-icon{
+    margin: 10rpx 0 0 5rpx;
+    width: 50rpx;
+    height: 50rpx;
+    padding: 3px; 
+    border: 2px solid #EAB224;
+    border-radius: 5px;
+    float: left;
+}
+.data-icon image{
+    display: block;
+    width: 50rpx;
+    height: 50rpx;
+}
+
+.data-text{
+  width: 100rpx;
+  float: right;
+}
+.data-text>text{
+    width: 100rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    float: left;
+    color: #000000;
+    text-align: center;
+}
+
+.data-large{
+  height: 50rpx;
+  line-height: 50rpx;
+  font-size: 18px;
+  text-align: left;
+}
+.data-large-icon {
+  padding: 0 6rpx;
+}
+.data-large-icon image{
+  width: 80rpx;
+  height: 80rpx;
+}
+.data-span{
+  height: 30rpx;
+  line-height: 30rpx;
+  font-size: 12px;
+  text-align: left;
+}

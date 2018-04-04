@@ -1,0 +1,13 @@
+/**app.wxss**/
+/* @import 'style/weui.wxss'; */
+@import 'style/index.wxss';
+
+
+
+page{
+    background-color: #181b1f; 
+    font-size: 16px;
+    font-family: -apple-system-font,Helvetica Neue,Helvetica,sans-serif;
+    height: 100%;
+
+}

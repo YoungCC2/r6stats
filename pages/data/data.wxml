@@ -1,0 +1,42 @@
+<!--pages/data/data.wxml-->
+<import src="/dist/tab/index.wxml" />
+<view class='page'>
+  <view class='header'>
+    <image class='avator' src='https://uplay-avatars.s3.amazonaws.com/cfb5a91d-98eb-416e-9d30-352aff6b972d/default_146_146.png'></image>
+    <view class='name-plat'>
+      <text>
+          xxXxxxxxxx
+        </text>
+      <text>
+        PC
+        </text>
+    </view>
+    <view class='rank-level'>
+      <view class='rank-global'>
+        xxxxx
+        <text>全球排名</text>
+      </view>
+      <view class='rank-area'>
+        xxxxxx
+        <text>区域排名</text>
+      </view>
+      <view class='level'>
+        xxxxx
+        <text>等级</text>
+      </view>
+    </view>
+    <view class='present-rank'>
+      <image src='https://www.r6stats.cn/r6stats/pics/r19.png'></image>
+      <view class='present-rank-desc'>
+        <text>xxxxxxx</text>
+        <text>xxxx4</text>
+        <text>3333.33MMR</text>
+      </view>
+    </view>
+  </view>
+  <view class=''>
+    <view style="margin: 20px 0">
+      <template is="zan-tab" data="{{ ...tab2, componentId: 'tab2' }}"></template>
+    </view>
+  </view>
+</view>

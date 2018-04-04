@@ -1,0 +1,398 @@
+<!--pages/stata/stata.wxml-->
+<view class="container">
+  <!--数据面板  -->
+  <view class='data-panel'>
+    <view class='panel-header'>非正式赛</view>
+    <view class='panel-content'>
+      <view class="zan-panel">
+        <view class="zan-row">
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-10">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-battle-48.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-text'>
+                <text class='data-name'>击杀数</text>
+                <text class='data-num'>{{stata.stats.casual.kills}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-12">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-poison-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-12">
+              <view class='data-text'>
+                <text class='data-name'>阵亡数</text>
+                <text class='data-num'>{{stata.stats.casual.deaths}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-12">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-head-to-head-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-12">
+              <view class='data-text'>
+                <text class='data-name'>KD比</text>
+                <text class='data-num'>{{stata.stats.casual.kd}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-12">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-time-machine-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-12">
+              <view class='data-text'>
+                <text class='data-name'>总时长</text>
+                <text class='data-num'>{{stata.stats.casual.playtime}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-10">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-trophy-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-text'>
+                <text class='data-name'>胜场</text>
+                <text class='data-num'>{{stata.stats.casual.wins}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-10">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-drama-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-text'>
+                <text class='data-name'>负场</text>
+                <text class='data-num'>{{stata.stats.casual.losses}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-10">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-footman-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-text'>
+                <text class='data-name'>胜负比</text>
+                <text class='data-num'>{{stata.stats.casual.wlr}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-10">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-chevron-64.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-text'>
+                <text class='data-name'>等级</text>
+                <text class='data-num'>{{stata.stats.progression.level}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+
+    </view>
+  </view>
+
+  <view class='data-panel'>
+    <view class='panel-header'>排名赛</view>
+    <view class='panel-content'>
+      <view class="zan-panel">
+        <view class="zan-row">
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-10">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-battle-48.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-text'>
+                <text class='data-name'>击杀数</text>
+                <text class='data-num'>{{stata.stats.ranked.kills}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-12">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-poison-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-12">
+              <view class='data-text'>
+                <text class='data-name'>阵亡数</text>
+                <text class='data-num'>{{stata.stats.ranked.deaths}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-12">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-head-to-head-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-12">
+              <view class='data-text'>
+                <text class='data-name'>KD比</text>
+                <text class='data-num'>{{stata.stats.ranked.kd}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-12">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-time-machine-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-12">
+              <view class='data-text'>
+                <text class='data-name'>总时长</text>
+                <text class='data-num'>{{stata.stats.ranked.playtime}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-10">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-trophy-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-text'>
+                <text class='data-name'>胜场</text>
+                <text class='data-num'>{{stata.stats.ranked.wins}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-10">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-drama-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-text'>
+                <text class='data-name'>负场</text>
+                <text class='data-num'>{{stata.stats.ranked.losses}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-6">
+            <view class="zan-col zan-col-10">
+              <view class='data-icon'>
+                <image src='../../style/static/img/icons8-footman-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-text'>
+                <text class='data-name'>胜负比</text>
+                <text class='data-num'>{{stata.stats.ranked.wlr}}</text>
+              </view>
+            </view>
+          </view>
+
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!--  -->
+  <view class='data-panel'>
+    <view class='panel-header'>综合</view>
+    <view class='panel-content'>
+      <view class="zan-panel">
+        <view class="zan-row">
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-roman-helmet-48.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.headshots}}
+              </view>
+              <view class='data-span'>
+                爆头
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-goal-48.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.penetration_kills}}
+              </view>
+              <view class='data-span'>
+                穿射
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-gatling-gun-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.bullets_fired}}
+              </view>
+              <view class='data-span'>
+                开枪
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-goal-48.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.bullets_hit}}
+              </view>
+              <view class='data-span'>
+                击中
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-army-knife-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.melee_kills}}
+              </view>
+              <view class='data-span'>
+                手刀
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-helping-hand-64.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.assists}}
+              </view>
+              <view class='data-span'>
+                助攻
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-doctor-female-80.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.revives}}
+              </view>
+              <view class='data-span'>
+                被救
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-analyzing-skill-64.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.suicides}}
+              </view>
+              <view class='data-span'>
+                自刎
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-block-64.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.reinforcements_deployed}}
+              </view>
+              <view class='data-span'>
+                加固
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-turtle-filled-50.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.barricades_built}}
+              </view>
+              <view class='data-span'>
+                铁丝网
+              </view>
+            </view>
+          </view>
+          <view class="zan-col zan-col-8">
+            <view class="zan-col zan-col-10">
+              <view class='data-large-icon'>
+                <image src='../../style/static/img/icons8-walking-80.png'></image>
+              </view>
+            </view>
+            <view class="zan-col zan-col-14">
+              <view class='data-large'>
+                {{stata.stats.overall.steps_moved}}
+              </view>
+              <view class='data-span'>
+                步伐数
+              </view>
+            </view>
+          </view>
+
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

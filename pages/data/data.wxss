@@ -1,0 +1,52 @@
+/* pages/data/data.wxss */
+.page{
+  color: #afb3b6;
+}
+
+.header{
+  display: flex;
+  flex-direction:column;
+  justify-content:center ;
+  align-items:center;
+}
+.header image{
+  display: block;
+  height: 200rpx;
+  width: 200rpx;
+}
+.name-plat,rank-level {
+  display: block;
+}
+
+.name-plat text,.rank-level view{
+  float: left;
+}
+.pastrank__icon{
+      height: 50px;
+    width: 50px;
+    margin-right: 10px;
+}
+.present-rank{
+  display: flex;
+  flex-direction:row;
+  justify-content:center ;
+  align-items:center;
+}
+.present-rank-desc {
+  display: flex;
+  flex-direction:column;
+  justify-content:center ;
+  align-items:center;
+}
+.zan-tab__bd{
+  background:none;
+  border-bottom:none;
+}
+.zan-tab__title{
+  font-weight: 500;
+  color: #afb3b6;
+}
+.zan-tab__item--selected .zan-tab__title {
+  color: #ff7b00;
+  border-bottom:2px solid #ff7b00;
+}
