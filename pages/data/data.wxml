@@ -34,9 +34,12 @@
       </view>
     </view>
   </view>
-  <view class=''>
+  <view class='content'>
     <view style="margin: 20px 0">
       <template is="zan-tab" data="{{ ...tab2, componentId: 'tab2' }}"></template>
+      <view class='summy'>
+        lorem
+      </view>
     </view>
   </view>
 </view>
