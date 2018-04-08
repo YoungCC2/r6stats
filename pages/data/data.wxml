@@ -1,5 +1,5 @@
 <!--pages/data/data.wxml-->
-<import src="/dist/tab/index.wxml" />
+
 <view class='page'>
   <view class='header'>
     <image class='avator' src='https://uplay-avatars.s3.amazonaws.com/cfb5a91d-98eb-416e-9d30-352aff6b972d/default_146_146.png'></image>
@@ -36,9 +36,40 @@
   </view>
   <view class='content'>
     <view style="margin: 20px 0">
-      <template is="zan-tab" data="{{ ...tab2, componentId: 'tab2' }}"></template>
+
       <view class='summy'>
-        lorem
+        <view class="zan-panel-title">排名战</view>
+        <view class="zan-panel">
+          <view class="zan-row">
+            <view class="zan-col zan-col-8">
+              12454 <text>胜场</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              12454 <text>负场</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              12454 <text>胜率</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              12454 <text>击杀</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              12454 <text>捐躯</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              12454 <text>K/D</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              12454 <text>胜场</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              12454 <text>负场</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              12454 <text>胜率</text>
+            </view>
+          </view>
+        </view>
       </view>
     </view>
   </view>

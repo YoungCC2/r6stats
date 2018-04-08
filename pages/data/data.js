@@ -6,21 +6,7 @@ Page(extend({}, Tab,{
    * 页面的初始数据
    */
   data: {
-    tab2: {
-      list: [{
-        id: '1',
-        title: '统　　计'
-      }, {
-        id: '2',
-        title: '干　　员'
-      }, {
-        id: '3',
-        title: '排　　名'
-      }],
-      selectedId: '1',
-      scroll: false,
-      height: 45
-    }
+    
   },
 
   /**

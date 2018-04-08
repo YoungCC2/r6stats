@@ -38,15 +38,31 @@
   justify-content:center ;
   align-items:center;
 }
-.zan-tab__bd{
-  background:none;
-  border-bottom:none;
+.summy{
+  padding: 0 16px;
 }
-.zan-tab__title{
-  font-weight: 500;
-  color: #afb3b6;
+
+.zan-col {
+  line-height: 30px;
+  text-align: center;
+  background-color: #000000;
+  font-size: 14px;
+  color: #fff;
 }
-.zan-tab__item--selected .zan-tab__title {
-  color: #ff7b00;
-  border-bottom:2px solid #ff7b00;
+/*第一行  */
+.zan-col:nth-child(3n+1) {
+  background-color: #263238;
+} 
+/*第三行  */
+.zan-col:nth-child(3n) {
+  background-color: #607D8B;
 }
+/*第二行  */
+.zan-col:nth-child(3n-1) {
+  background-color: #455A64;
+}
+
+.zan-col text{
+  font-size: 10px;
+}
+
