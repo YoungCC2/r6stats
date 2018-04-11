@@ -4,20 +4,60 @@
 }
 
 .header{
+  padding: 0 16px;
+  margin: 0;
   display: flex;
-  flex-direction:column;
+  flex-direction:row;
   justify-content:center ;
   align-items:center;
 }
-.header image{
+
+.rank-global{
+  line-height: 24px;
+  padding-left: 5px;
+  font-size: 14px;
+}
+
+.rank-global text{
+  font-size: 10px;
+}
+.name-plat .avator{
   display: block;
-  height: 200rpx;
-  width: 200rpx;
+  height: 160rpx;
+  width: 160rpx;
+}
+.present-rank image{
+  display: block;
+  height: 140rpx;
+  width: 112rpx;
+}
+.present-rank-desc text {
+  font-size: 14px;
+}
+.present-rank-desc text:first-child{
+  border-left: 2px solid #00BCD4;
+  line-height: 14px;
 }
 .name-plat,rank-level {
   display: block;
 }
 
+.play-plat{
+  height: 10px;
+  text-align: center;
+}
+.play-plat text{
+  display: inline-block;
+  font-size: 14px;
+  /* font-weight: 600; */
+  color: hsla(220,6%,90%,.5);
+}
+.play-plat text:first-child{
+  font-size: 18px;
+  margin: 0 8px;
+  font-weight: 500;
+  color: #e4e5e7;
+}
 .name-plat text,.rank-level view{
   float: left;
 }
@@ -38,7 +78,7 @@
   justify-content:center ;
   align-items:center;
 }
-.summy{
+.rank,.summy,.general,.play-plat{
   padding: 0 16px;
 }
 
@@ -66,3 +106,9 @@
   font-size: 10px;
 }
 
+.zan-col.zan-col-12,.zan-col.zan-col-24{
+  background-color: #00BCD4;
+}
+.zan-col.zan-col-12:last-child{
+  border-left: 1px solid #ffffff
+}

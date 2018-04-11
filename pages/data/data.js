@@ -1,19 +1,24 @@
 // pages/data/data.js
 const { Tab, extend } = require('../../dist/index');
+const app = getApp()
 Page(extend({}, Tab,{
 
   /**
    * 页面的初始数据
    */
   data: {
-    
+    userstate:{}
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-  
+    let userstate = app.globalData.userstate;
+    this.setData({
+      userstate: userstate
+    });
+    
   },
 
   /**

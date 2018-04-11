@@ -35,6 +35,8 @@ App({
   },
   globalData: {
     userInfo: null,
-    stata:{}
+    stata:{},
+    searchValue:"",
+    userstate:{}
   }
 })

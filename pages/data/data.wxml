@@ -2,71 +2,173 @@
 
 <view class='page'>
   <view class='header'>
-    <image class='avator' src='https://uplay-avatars.s3.amazonaws.com/cfb5a91d-98eb-416e-9d30-352aff6b972d/default_146_146.png'></image>
     <view class='name-plat'>
-      <text>
-          xxXxxxxxxx
-        </text>
-      <text>
-        PC
-        </text>
+      <image class='avator' src='https://uplay-avatars.s3.amazonaws.com/{{userstate.userId}}/default_146_146.png'></image>
+
     </view>
+
     <view class='rank-level'>
       <view class='rank-global'>
-        xxxxx
+        #{{userstate.placements.global}}
         <text>全球排名</text>
       </view>
-      <view class='rank-area'>
-        xxxxxx
+      <view class='rank-global'>
+        #{{userstate.placements.emea}}
         <text>区域排名</text>
       </view>
-      <view class='level'>
-        xxxxx
+      <view class='rank-global'>
+        {{userstate.level}}
         <text>等级</text>
       </view>
     </view>
+
     <view class='present-rank'>
-      <image src='https://www.r6stats.cn/r6stats/pics/r19.png'></image>
+      <image src='https://www.r6stats.cn/r6stats/pics/r14.png'></image>
       <view class='present-rank-desc'>
-        <text>xxxxxxx</text>
-        <text>xxxx4</text>
-        <text>3333.33MMR</text>
+        <text>奇美拉行动</text>
+        <text>黄金三</text>
+        <text>{{userstate.rank.emea.max_mmr}}</text>
       </view>
     </view>
   </view>
+  <view class='play-plat'>
+    <text class='playerName'>
+          {{userstate.name}}
+        </text>
+    <text class='plat'>
+        PC
+        </text>
+  </view>
   <view class='content'>
-    <view style="margin: 20px 0">
+    <view style="margin: 10px 0">
 
-      <view class='summy'>
+      <view class='rank'>
         <view class="zan-panel-title">排名战</view>
         <view class="zan-panel">
           <view class="zan-row">
             <view class="zan-col zan-col-8">
-              12454 <text>胜场</text>
+              {{userstate.stats.ranked.won}}
+              <text>胜场</text>
             </view>
             <view class="zan-col zan-col-8">
-              12454 <text>负场</text>
+              {{userstate.stats.ranked.lost}}
+              <text>负场</text>
             </view>
             <view class="zan-col zan-col-8">
-              12454 <text>胜率</text>
+              {{userstate.stats.ranked.lost}}
+              <text>胜率</text>
             </view>
             <view class="zan-col zan-col-8">
-              12454 <text>击杀</text>
+              {{userstate.stats.ranked.kills}}
+              <text>击杀</text>
             </view>
             <view class="zan-col zan-col-8">
-              12454 <text>捐躯</text>
+              {{userstate.stats.ranked.deaths}}
+              <text>捐躯</text>
             </view>
             <view class="zan-col zan-col-8">
-              12454 <text>K/D</text>
+              {{userstate.stats.ranked.lost}}
+              <text>K/D</text>
+            </view>
+            <view class="zan-col zan-col-12 last">
+              {{userstate.stats.ranked.timePlayed}}
+              <text>时长</text>
+            </view>
+            <view class="zan-col zan-col-12 last">
+              212
+              <text>放弃</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class='summy'>
+        <view class="zan-panel-title">非正式赛</view>
+        <view class="zan-panel">
+          <view class="zan-row">
+            <view class="zan-col zan-col-8">
+              1078
+              <text>胜场</text>
             </view>
             <view class="zan-col zan-col-8">
-              12454 <text>胜场</text>
+              405
+              <text>负场</text>
             </view>
             <view class="zan-col zan-col-8">
-              12454 <text>负场</text>
+              72.69%
+              <text>胜率</text>
             </view>
             <view class="zan-col zan-col-8">
-              12454 <text>胜率</text>
+              10663
+              <text>击杀</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              8397
+              <text>捐躯</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              1.27
+              <text>K/D</text>
+            </view>
+            <view class="zan-col zan-col-24">
+              2317776
+              <text>时长</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class='general'>
+        <view class="zan-panel-title">综合数据</view>
+        <view class="zan-panel">
+          <view class="zan-row">
+            <view class="zan-col zan-col-8">
+              6173
+              <text>爆头</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              36.76%
+              <text>击杀爆头率</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              3.99%
+              <text>爆头精准率</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              7186
+              <text>倒地</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              4166
+              <text>助攻</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              646
+              <text>手刀击杀</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              564
+              <text>复活</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              17671
+              <text>摧毁装备</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              1261
+              <text>击穿射杀</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              83
+              <text>自杀</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              28
+              <text>盲杀</text>
+            </view>
+            <view class="zan-col zan-col-8">
+              33
+              <text>下降</text>
             </view>
           </view>
         </view>

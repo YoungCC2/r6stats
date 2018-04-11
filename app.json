@@ -1,9 +1,11 @@
 {
   "pages": [
+
+    "pages/index/index",
     "pages/data/data",
     "pages/stata/stata",
-    "pages/index/index",
-    "pages/logs/logs"
+    "pages/logs/logs",
+    "pages/searchList/searchList"
   ],
   "window": {
     "backgroundTextStyle": "light",

@@ -1,4 +1,5 @@
 <!--index.wxml-->
+<import src="/dist/toptips/index.wxml" />
 <view class="container">
   <view class='search-bar__box'>
     <image class='searchIcon' src="../../style/static/img/icons8-search-96.png"></image>
@@ -6,3 +7,5 @@
     <view class="search-bar__cancel-btn" bindtap='searchHandle'>查询一下</view>
   </view>
 </view>
+
+<template is="zan-toptips" data="{{ zanTopTips }}"></template>

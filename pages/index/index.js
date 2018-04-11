@@ -1,8 +1,9 @@
 //index.js
+var Zan = require('../../dist/index');
 //获取应用实例
 const app = getApp()
 
-Page({
+Page(Object.assign({}, Zan.TopTips,{
   data: {
     motto: 'Hello World',
     userInfo: {},
@@ -55,7 +56,9 @@ Page({
   },
   searchHandle:function(){
     const { searchValue} = this.data;
-    if (searchValue===""){
+    
+    if (searchValue === "" || searchValue.length <= 2 ){
+      this.showZanTopTips('玩家名不能太短.');
       return ;
     }
     const that = this;
@@ -64,26 +67,23 @@ Page({
     });
 
     wx.request({
-      url: `https://www.yhugo.cn/yh/getData?username=${searchValue}`,
+      url: `https://www.yhugo.cn/yhs/r6db/findPlayer?name=${searchValue}`,
       method:"GET",
       success: function (res){
+        console.log(res)
         wx.hideLoading();
-        if (res.data.status === "failed"){
+        if (res.data.length === 0){
           wx.showToast({
             title: `未找到${searchValue}的信息`,
             icon:"none",
             duration:3000
           })
         }else{
-          app.globalData.stata = res.data.player
-          that.setData({
-            stata: res.data.player
-          });
-
+          app.globalData.stata = res.data;
+          app.globalData.searchValue = searchValue;
           wx.navigateTo({
-            url: '../../pages/stata/stata'
+            url: '../../pages/searchList/searchList'
           })
-
         }
       }
     })
@@ -93,4 +93,4 @@ Page({
       searchValue: e.detail.value
     })
   }
-})
+}))

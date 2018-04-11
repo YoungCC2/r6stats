@@ -7,7 +7,7 @@
 // exports.Switch = require('./switch/index');
 exports.Tab = require('./tab/index');
 // exports.Toast = require('./toast/index');
-// exports.TopTips = require('./toptips/index');
+exports.TopTips = require('./toptips/index');
 
 // 兼容老版本，在下次大版本发布时会被移除
 // exports.CheckLabel = require('./select/index');
