@@ -1,5 +1,7 @@
 // pages/data/data.js
 const { Tab, extend } = require('../../dist/index');
+
+var sliderWidth = 96; // 需要设置slider的宽度，用于计算中间位置
 const app = getApp()
 Page(extend({}, Tab,{
 
@@ -7,7 +9,11 @@ Page(extend({}, Tab,{
    * 页面的初始数据
    */
   data: {
-    userstate:{}
+    userstate:{},
+    tabs: ["综合数据", "排名战", "非正式赛","干员数据"],
+    activeIndex: 3,
+    sliderOffset: 0,
+    sliderLeft: 0
   },
 
   /**
@@ -17,6 +23,15 @@ Page(extend({}, Tab,{
     let userstate = app.globalData.userstate;
     this.setData({
       userstate: userstate
+    });
+    var that = this;
+    wx.getSystemInfo({
+      success: function (res) {
+        that.setData({
+          sliderLeft: (res.windowWidth / that.data.tabs.length - sliderWidth) / 2,
+          sliderOffset: res.windowWidth / that.data.tabs.length * that.data.activeIndex
+        });
+      }
     });
     
   },
@@ -75,6 +90,12 @@ Page(extend({}, Tab,{
 
     this.setData({
       [`${componentId}.selectedId`]: selectedId
+    });
+  },
+  tabClick: function (e) {
+    this.setData({
+      sliderOffset: e.currentTarget.offsetLeft,
+      activeIndex: e.currentTarget.id
     });
   }
 }));

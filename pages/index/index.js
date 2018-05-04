@@ -9,7 +9,7 @@ Page(Object.assign({}, Zan.TopTips,{
     userInfo: {},
     hasUserInfo: false,
     canIUse: wx.canIUse('button.open-type.getUserInfo'),
-    searchValue:"ManGo.JTL",
+    searchValue:"",
     stata:{}
   },
   //事件处理函数
@@ -63,15 +63,16 @@ Page(Object.assign({}, Zan.TopTips,{
     }
     const that = this;
     wx.showLoading({
-      title:"获取中"
+      title:"获取中",
+      mask: true
     });
 
     wx.request({
       url: `https://www.yhugo.cn/yhs/r6db/findPlayer?name=${searchValue}`,
       method:"GET",
       success: function (res){
-        console.log(res)
-        wx.hideLoading();
+
+        
         if (res.data.length === 0){
           wx.showToast({
             title: `未找到${searchValue}的信息`,
@@ -82,7 +83,10 @@ Page(Object.assign({}, Zan.TopTips,{
           app.globalData.stata = res.data;
           app.globalData.searchValue = searchValue;
           wx.navigateTo({
-            url: '../../pages/searchList/searchList'
+            url: '../../pages/searchList/searchList',
+            success:function(){
+              wx.hideLoading();
+            }
           })
         }
       }

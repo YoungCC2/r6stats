@@ -3,7 +3,7 @@
 <view class="container">
   <view class='search-bar__box'>
     <image class='searchIcon' src="../../style/static/img/icons8-search-96.png"></image>
-    <input type="text" class='searchValue' bindinput='onChange' value='' placeholder="输入玩家名称"></input>
+    <input type="text" class='searchValue' bindinput='onChange' placeholder-class="placeholder" value='' placeholder="输入玩家名称"></input>
     <view class="search-bar__cancel-btn" bindtap='searchHandle'>查询一下</view>
   </view>
 </view>

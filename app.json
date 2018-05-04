@@ -1,16 +1,32 @@
 {
   "pages": [
-
     "pages/index/index",
     "pages/data/data",
-    "pages/stata/stata",
     "pages/logs/logs",
-    "pages/searchList/searchList"
+    "pages/searchList/searchList",
+    "pages/discuss/discuss"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#181b1f",
-    "navigationBarTitleText": "xxx",
+    "navigationBarBackgroundColor": "#10151D",
+    "navigationBarTitleText": "彩虹6号助手",
     "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "./style/static/img/unsearch.png",
+        "selectedIconPath": "./style/static/img/search.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/discuss/discuss",
+        "text": "我",
+        "iconPath": "./style/static/img/unnote.png",
+        "selectedIconPath": "./style/static/img/note.png"
+      }
+    ],
+    "selectedColor": "#10151D"
   }
 }

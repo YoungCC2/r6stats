@@ -41,7 +41,7 @@
 }
 
 .container {
-  padding: 0 30rpx;
+  background-color:#10151D;
 }
 
 .zan-col {

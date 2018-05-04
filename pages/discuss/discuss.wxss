@@ -1,0 +1,10 @@
+/* pages/discuss/discuss.wxss */
+.container{
+  height: 100%;
+  background-color: #10151D;
+  color: #ffffff;
+  padding: 0 30px;
+}
+.email{
+  color: blue;
+}
