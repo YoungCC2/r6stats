@@ -1,21 +1,40 @@
 // pages/discuss/discuss.js
 const Zan = require('../../dist/index');
 const config = require('./config');
-
+const app = getApp()
 Page(Object.assign({}, Zan.Field,{
 
   /**
    * 页面的初始数据
    */
   data: {
-    config
+    config,
+    sug:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-  
+    const { openid } = wx.getStorageSync('openid');
+    const _that = this;
+    wx.showLoading({
+      title: "加载中...",
+      mask: true
+    });
+    wx.request({
+      url: `https://www.yhugo.cn/yhs/r6db/suglist?oid=${openid}`,
+      method:"GET",
+      success:function(res){
+        if (res.data.statusCode==200){
+          _that.setData({
+            sug: res.data.data
+          });
+        }
+        wx.hideLoading();
+      }
+    })
+
   },
 
   /**
@@ -67,7 +86,33 @@ Page(Object.assign({}, Zan.Field,{
   
   },
   formSubmit(event) {
-    console.log('[zan:field:submit]', event.detail.value);
+    const { openid } = wx.getStorageSync('openid');
+    const { nickName, avatarUrl } = app.globalData.userInfo;
+    const { value } = event.detail;
+    wx.showLoading({
+      title: "正在提交...",
+      mask: true
+    });
+    wx.request({
+      url: 'https://www.yhugo.cn/yhs/r6db/suggest',
+      method:"POST",
+      data:{
+        title:"",
+        content: value.suggest,
+        oid: openid,
+        name: nickName,
+        avator: avatarUrl,
+        email: value.email
+      },
+      success:function(res){
+        wx.hideLoading();
+        wx.reLaunch({
+          url: '../discuss/discuss'
+        })
+        console.log(res);
+      }
+    })
+
   },
 
   formReset(event) {

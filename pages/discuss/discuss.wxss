@@ -8,3 +8,30 @@
 .email{
   color: blue;
 }
+
+.zan-cell-avator{
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  line-height: 30px;
+  margin-right: 6px;
+}
+.avator{
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  vertical-align: middle;
+}
+.sug-content{
+  text-align: justify;
+}
+.sug-footer{
+  float: right;
+}
+.zan-cell{
+  border: none;
+}
+.zan-cell-name{
+  margin-right: 6px;
+  padding-right: 6px; 
+}

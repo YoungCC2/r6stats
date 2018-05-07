@@ -1,10 +1,11 @@
 {
   "pages": [
+    "pages/discuss/discuss",
     "pages/index/index",
     "pages/data/data",
     "pages/logs/logs",
-    "pages/searchList/searchList",
-    "pages/discuss/discuss"
+    "pages/searchList/searchList"
+    
   ],
   "window": {
     "backgroundTextStyle": "light",

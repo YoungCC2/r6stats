@@ -3,7 +3,7 @@
 
 <view class='container'>
   <view class="zan-panel-title">反馈区</view>
-  <view class="zan-panel">
+   <view wx:if='{{sug.length===0}}' class="zan-panel">
     <form bindsubmit="formSubmit" bindreset="formReset">
       <view class="zan-panel">
         <template is="zan-field" data="{{ ...config.form.suggest }}"></template>
@@ -14,7 +14,23 @@
         </view>
       </view>
     </form>
-  </view>
+  </view> 
+  <block wx:for='{{sug}}' wx:key="{{index}}" wx:for-item="item">
+    <view class="zan-cell">
+      <view class="zan-cell__bd">
+        <view class="zan-cell__desc zan-cell-avator" style='float:left;'>
+          <image class='avator' src='{{item.avator}}'></image>
+        </view>
+        <view class='sug-content'>
+          {{item.content}}
+        </view>
+        <view class='sug-footer'>
+          <view class="zan-cell__desc zan-cell-name" style='float:left;border-right:1px solid #e5e5e5'>{{item.name}}</view>
+          <view class="zan-cell__desc" style='float:left;'>{{item.createTime}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
   <view class="weui-footer weui-footer_fixed-bottom">
     <view class="weui-footer__links">
       <navigator url="" class="weui-footer__link">yh4063254@163.com</navigator>
