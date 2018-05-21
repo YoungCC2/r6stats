@@ -6,6 +6,10 @@
     <input type="text" class='searchValue' bindinput='onChange' placeholder-class="placeholder" value='' placeholder="输入玩家名称"></input>
     <view class="search-bar__cancel-btn" bindtap='searchHandle'>查询一下</view>
   </view>
+
+  <dialog id='dialog' title='我是标题' content='恭喜你，学会了小程序组件' cancelText='知道了' confirm='谢谢你' bind:cancelEvent="_cancelEvent" bind:confirmEvent="_confirmEvent">
+  </dialog>
+  <button type="primary" bindtap="showDialog"> ClickMe! </button>
 </view>
 
 <template is="zan-toptips" data="{{ zanTopTips }}"></template>

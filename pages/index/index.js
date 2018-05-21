@@ -88,5 +88,21 @@ Page(Object.assign({}, Zan.TopTips,{
     this.setData({
       searchValue: e.detail.value
     })
+  },
+  onReady: function () {
+    //获得dialog组件
+    this.dialog = this.selectComponent("#dialog");
+  },
+
+  showDialog() {
+    this.dialog.showDialog();
+  }, _cancelEvent() {
+    console.log('你点击了取消');
+    this.dialog.hideDialog();
+  },
+  //确认事件
+  _confirmEvent() {
+    console.log('你点击了确定');
+    this.dialog.hideDialog();
   }
 }))
