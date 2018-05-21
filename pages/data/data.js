@@ -11,7 +11,7 @@ Page(extend({}, Tab,{
   data: {
     userstate:{},
     tabs: ["综合数据", "排名战", "非正式赛","干员数据"],
-    activeIndex: 3,
+    activeIndex: 0,
     sliderOffset: 0,
     sliderLeft: 0
   },
