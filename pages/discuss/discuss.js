@@ -75,7 +75,7 @@ Page(Object.assign({}, Zan.Field, {
     const { openid } = wx.getStorageSync('openid');
     const { nickName, avatarUrl } = wx.getStorageSync('userInfo');
     const { value } = event.detail;
-    console.log(wx.getStorageSync('userInfo'));
+    const _that = this;
     if (value.suggest==""){
       wx.showToast({
         title: '请输入内容',
@@ -102,10 +102,9 @@ Page(Object.assign({}, Zan.Field, {
       },
       success: function (res) {
         wx.hideLoading();
-        wx.reLaunch({
-          url: '../discuss/discuss'
+        _that.setData({
+          sug: res.data.data
         })
-        console.log(res);
       }
     })
 
@@ -183,28 +182,31 @@ Page(Object.assign({}, Zan.Field, {
     const { id } = e.currentTarget.dataset;
     const { openid } = wx.getStorageSync('openid');
     const _that = this;
-
     wx.showLoading({
       title: "加载中...",
       mask: true
     });
-
-    wx.request({
-      url: `https://www.yhugo.cn/yhs/r6db/delete?id=${id}&oid=${openid}`,
-      method: "GET",
-      success: function (res) {
-        console.log(res);
-        if (res.data.statusCode == 200) {
-          _that.setData({
-            sug: res.data.doc
-          });
+    const wxRequest = new Promise((resolve, reject) => {
+      wx.request({
+        url: `https://www.yhugo.cn/yhs/r6db/delete?id=${id}&oid=${openid}`,
+        method: "GET",
+        success: function (res) {
+          console.log(res);
+          if (res.data.statusCode == 10000) {
+            resolve(res.data.doc);
+          }else{
+            reject();
+          }
+          wx.hideLoading();
         }
-        
-        wx.hideLoading();
-        wx.reLaunch({
-          url: '../discuss/discuss'
-        })
-      }
+      })
+    })
+    wxRequest.then((res) => {
+      _that.setData({
+        sug:res
+      })
+    }).catch(() => {
+
     })
   }
 }));
