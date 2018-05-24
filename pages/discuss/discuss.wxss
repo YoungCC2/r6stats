@@ -59,6 +59,30 @@
 .sug-action view{
   margin-right: 15px;
 }
-.sug-action view button{
-  border: none;
+
+.sug-action view:last-child{
+  margin-right: 0;
+}
+
+.comment{
+  display: block;
+  width: 100%;
+  padding: 10px 15px;
+}
+.comment textarea{
+  margin-right: 15px;
+  background-color: #F6F6F6;
+  color: #10151D;
+  float: left;  
+  width: 94%;
+  padding: 8px 8px;
+}
+.comment .comment-btn{
+  display: block;
+  padding: 5px 8px;
+  float: right;
+  background-color: #0084FF;
+  border-radius: 5px;
+  margin-top: 5px;
+  color: #ffffff
 }

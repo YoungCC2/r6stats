@@ -25,36 +25,32 @@
           </view>
 
         </view>
+        <!--  -->
         <view class='sug-action'>
           <view>
-            <button data-id='{{item._id}}' class="zan-btn zan-btn--mini zan-btn--plain zan-c-blue" bindtap='comment'>comment</button>
+            <text data-id='{{item._id}}' class="zan-c-blue" bindtap='comment'>comment</text>
           </view>
           <view>
-            <button data-id='{{item._id}}' class="zan-btn zan-btn--mini zan-btn--plain zan-c-blue" bindtap='delArt'>delete</button>
+            <text data-id='{{item._id}}' class="zan-c-blue" bindtap='delArt'>delete</text>
           </view>
         </view>
+
+        <!--  -->
+        <view class='comment'>
+            <textarea maxlength="-1" bindinput='' value='{{comment}}' auto-height class="weui-textarea field" placeholder="输入评论"></textarea>
+            <text class='comment-btn'>评论</text>
+        </view>
+        
       </view>
     </block>
   </view>
 
-  <view class="zan-panel">
-    <form bindsubmit="formSubmit" bindreset="formReset">
-      <view class="zan-panel  z-form">
-        <template is="zan-field" data="{{ ...config.form.suggest }}"></template>
-        <template is="zan-field" data="{{ ...config.form.email }}"></template>
-        <view wx:if="{{hasUserInfo}}" class="zan-btns">
-          <button class="zan-btn zan-btn--primary" formType="submit">提交</button>
-          <button class="zan-btn" formType="reset">重置</button>
-        </view>
-
-      </view>
-    </form>
-  </view>
+   <field types="1"  bind:myevents="myEventListener"></field> 
 
   <view class="weui-footer weui-footer_fixed-bottom">
     <view class="weui-footer__links">
       <navigator url="" class="weui-footer__link">yh4063254@163.com</navigator>
     </view>
-    <view class="weui-footer__text">Copyright © 2017-2018 yhugo</view>
+    <view class="weui-footer__text">Copyright ©2018 yhugo</view>
   </view>
 </view>

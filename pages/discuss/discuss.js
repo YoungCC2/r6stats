@@ -12,7 +12,8 @@ Page(Object.assign({}, Zan.Field, {
     sug: [],
     userInfo: null,
     hasUserInfo: false,
-    canIUse: wx.canIUse('button.open-type.getUserInfo')
+    canIUse: wx.canIUse('button.open-type.getUserInfo'),
+    comment:""
   },
 
   /**
@@ -72,41 +73,7 @@ Page(Object.assign({}, Zan.Field, {
 
   },
   formSubmit(event) {
-    const { openid } = wx.getStorageSync('openid');
-    const { nickName, avatarUrl } = wx.getStorageSync('userInfo');
-    const { value } = event.detail;
-    const _that = this;
-    if (value.suggest==""){
-      wx.showToast({
-        title: '请输入内容',
-        icon: 'loading',
-        duration: 1000,
-        mask:true
-      });
-      return ;
-    }
-    wx.showLoading({
-      title: "正在提交...",
-      mask: true
-    });
-    wx.request({
-      url: 'https://www.yhugo.cn/yhs/r6db/suggest',
-      method: "POST",
-      data: {
-        title: "",
-        content: value.suggest,
-        oid: openid,
-        name: nickName,
-        avator: avatarUrl,
-        email: value.email
-      },
-      success: function (res) {
-        wx.hideLoading();
-        _that.setData({
-          sug: res.data.data
-        })
-      }
-    })
+
 
   },
 
@@ -139,7 +106,7 @@ Page(Object.assign({}, Zan.Field, {
         key: 'userInfo',
         data: e.detail.userInfo,
       })
-      
+
       this.setData({
         userInfo: e.detail.userInfo,
         hasUserInfo: true
@@ -150,7 +117,7 @@ Page(Object.assign({}, Zan.Field, {
       this.showZanTopTips('用户拒绝进入');
     }
   },
-  getList:function(){
+  getList: function () {
     const { openid } = wx.getStorageSync('openid');
 
     const _that = this;
@@ -174,11 +141,11 @@ Page(Object.assign({}, Zan.Field, {
       }
     })
   },
-  comment:function(e){
+  comment: function (e) {
 
   },
   //删除发布的文章
-  delArt:function(e){
+  delArt: function (e) {
     const { id } = e.currentTarget.dataset;
     const { openid } = wx.getStorageSync('openid');
     const _that = this;
@@ -194,7 +161,7 @@ Page(Object.assign({}, Zan.Field, {
           console.log(res);
           if (res.data.statusCode == 10000) {
             resolve(res.data.doc);
-          }else{
+          } else {
             reject();
           }
           wx.hideLoading();
@@ -203,10 +170,49 @@ Page(Object.assign({}, Zan.Field, {
     })
     wxRequest.then((res) => {
       _that.setData({
-        sug:res
+        sug: res
       })
     }).catch(() => {
 
+    })
+  },
+
+  myEventListener: function (e) {
+    const {value} = e.detail;
+    const { openid } = wx.getStorageSync('openid');
+    const { nickName, avatarUrl } = wx.getStorageSync('userInfo');
+  
+    const _that = this;
+    if (value.content == "") {
+      wx.showToast({
+        title: '请输入内容',
+        icon: 'loading',
+        duration: 1000,
+        mask: true
+      });
+      return;
+    }
+    wx.showLoading({
+      title: "正在提交...",
+      mask: true
+    });
+    wx.request({
+      url: 'https://www.yhugo.cn/yhs/r6db/suggest',
+      method: "POST",
+      data: {
+        title: "",
+        content: value.content,
+        oid: openid,
+        name: nickName,
+        avator: avatarUrl,
+        email: value.email
+      },
+      success: function (res) {
+        wx.hideLoading();
+        _that.setData({
+          sug: res.data.data
+        })
+      }
     })
   }
 }));
