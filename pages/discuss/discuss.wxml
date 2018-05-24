@@ -10,10 +10,9 @@
       <button class="zan-btn zan-btn--primary" open-type="getUserInfo" bindgetuserinfo="getUserInfo">授权并查看历史记录</button>
     </view>
     <block wx:for='{{sug}}' wx:key="{{index}}" wx:for-item="item">
-      <view class="zan-cell">
+      <!-- <view class="zan-cell">
         <view class="zan-cell__bd">
           <view class="zan-cell__desc zan-cell-avator" style='float:left;'>
-            <!-- <image class='avator' src='{{item.avator}}'></image> -->
             <open-data type="userAvatarUrl"></open-data>
           </view>
           <view class='sug-content'>
@@ -25,7 +24,7 @@
           </view>
 
         </view>
-        <!--  -->
+  
         <view class='sug-action'>
           <view>
             <text data-id='{{item._id}}' class="zan-c-blue" bindtap='comment'>comment</text>
@@ -35,22 +34,23 @@
           </view>
         </view>
 
-        <!--  -->
-        <view class='comment'>
-            <textarea maxlength="-1" bindinput='' value='{{comment}}' auto-height class="weui-textarea field" placeholder="输入评论"></textarea>
-            <text class='comment-btn'>评论</text>
+
+        <view wx:if="{{isComment}}" class='comment'>
+          <textarea maxlength="-1" bindinput='handleComment' value='{{comment}}' auto-height class="weui-textarea field" placeholder="输入评论"></textarea>
+          <text class='comment-btn' bindtap='handleSubmitComment'>评论</text>
         </view>
-        
-      </view>
+
+      </view> -->
+      <article bind:delHandle="deleteHandle" content="{{item.content}}" createTime="{{item.createTime}}" name="{{item.name}}" _id="{{item._id}}"></article>
     </block>
   </view>
 
-   <field types="1"  bind:myevents="myEventListener"></field> 
+  <field types="1" bind:myevents="myEventListener"></field>
 
-  <view class="weui-footer weui-footer_fixed-bottom">
+  <!-- <view class="weui-footer weui-footer_fixed-bottom">
     <view class="weui-footer__links">
       <navigator url="" class="weui-footer__link">yh4063254@163.com</navigator>
     </view>
     <view class="weui-footer__text">Copyright ©2018 yhugo</view>
-  </view>
+  </view> -->
 </view>

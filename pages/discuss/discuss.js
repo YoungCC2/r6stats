@@ -13,7 +13,8 @@ Page(Object.assign({}, Zan.Field, {
     userInfo: null,
     hasUserInfo: false,
     canIUse: wx.canIUse('button.open-type.getUserInfo'),
-    comment:""
+    comment:"",
+    isComment:false
   },
 
   /**
@@ -141,47 +142,34 @@ Page(Object.assign({}, Zan.Field, {
       }
     })
   },
+  //添加评论
   comment: function (e) {
-
+      this.setData({
+        isComment: !this.data.isComment
+      })
+  },
+  //输入评论框  onChange
+  handleComment:function(e){
+      this.setData({
+        comment: e.detail.value
+      })
+  },
+  //提交评论
+  handleSubmitComment:function(){
+    const { comment } = this.data;
+    console.log(comment);
   },
   //删除发布的文章
   delArt: function (e) {
     const { id } = e.currentTarget.dataset;
-    const { openid } = wx.getStorageSync('openid');
-    const _that = this;
-    wx.showLoading({
-      title: "加载中...",
-      mask: true
-    });
-    const wxRequest = new Promise((resolve, reject) => {
-      wx.request({
-        url: `https://www.yhugo.cn/yhs/r6db/delete?id=${id}&oid=${openid}`,
-        method: "GET",
-        success: function (res) {
-          console.log(res);
-          if (res.data.statusCode == 10000) {
-            resolve(res.data.doc);
-          } else {
-            reject();
-          }
-          wx.hideLoading();
-        }
-      })
-    })
-    wxRequest.then((res) => {
-      _that.setData({
-        sug: res
-      })
-    }).catch(() => {
 
-    })
   },
 
   myEventListener: function (e) {
     const {value} = e.detail;
     const { openid } = wx.getStorageSync('openid');
     const { nickName, avatarUrl } = wx.getStorageSync('userInfo');
-  
+    console.log(e);
     const _that = this;
     if (value.content == "") {
       wx.showToast({
@@ -213,6 +201,37 @@ Page(Object.assign({}, Zan.Field, {
           sug: res.data.data
         })
       }
+    })
+  },
+  deleteHandle:function(e){
+    const { value } = e.detail;
+    const { openid } = wx.getStorageSync('openid');
+    const _that = this;
+    wx.showLoading({
+      title: "加载中...",
+      mask: true
+    });
+    const wxRequest = new Promise((resolve, reject) => {
+      wx.request({
+        url: `https://www.yhugo.cn/yhs/r6db/delete?id=${value}&oid=${openid}`,
+        method: "GET",
+        success: function (res) {
+          console.log(res);
+          if (res.data.statusCode == 10000) {
+            resolve(res.data.doc);
+          } else {
+            reject();
+          }
+          wx.hideLoading();
+        }
+      })
+    })
+    wxRequest.then((res) => {
+      _that.setData({
+        sug: res
+      })
+    }).catch(() => {
+
     })
   }
 }));

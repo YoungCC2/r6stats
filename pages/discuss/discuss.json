@@ -1,6 +1,7 @@
 {
   "navigationBarTitleText": "反馈区",
   "usingComponents": {
-    "field": "/Component/Field/field"
+    "field": "/Component/Field/field",
+    "article":"/Component/Article/Article"
   }
 }

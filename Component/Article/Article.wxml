@@ -1,0 +1,33 @@
+<!--Component/Article/Article.wxml-->
+<view class="zan-cell">
+  <view class="zan-cell__bd">
+    <view class="zan-cell__desc zan-cell-avator" style='float:left;'>
+      <!-- <image class='avator' src='{{item.avator}}'></image> -->
+      <open-data type="userAvatarUrl"></open-data>
+    </view>
+    <view class='sug-content'>
+      {{content}}
+    </view>
+    <view class='sug-footer'>
+      <view class="zan-cell__desc zan-cell-name" style='float:left;border-right:1px solid #e5e5e5'>{{name}}</view>
+      <view class="zan-cell__desc" style='float:left;'>{{createTime}}</view>
+    </view>
+
+  </view>
+  <!--  -->
+  <view class='sug-action'>
+    <view>
+      <text data-id='{{_id}}' class="zan-c-blue" bindtap='comment'>comment</text>
+    </view>
+    <view>
+      <text data-id='{{_id}}' class="zan-c-blue" bindtap='delArt'>delete</text>
+    </view>
+  </view>
+
+  <!--  -->
+  <view wx:if="{{isComment}}" class='comment'>
+    <textarea maxlength="-1" bindinput='handleComment' value='{{comment}}' auto-height class="weui-textarea field" placeholder="输入评论"></textarea>
+    <text class='comment-btn' bindtap='handleSubmitComment'>评论</text>
+  </view>
+
+</view>
