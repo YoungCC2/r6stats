@@ -3,7 +3,7 @@
 <view class="weui-cells weui-cells_after-title">
   <view class="weui-cell">
     <view class="weui-cell__bd">
-      <textarea maxlength="-1" bindinput='textChangeEvent' value='{{content}}' class="weui-textarea field" placeholder="请输入文本" style="height: 5.3em" />
+      <textarea adjust-position maxlength="-1" bindinput='textChangeEvent' value='{{content}}' class="weui-textarea field" placeholder="输入内容" style="height: 5.3em" />
       <!-- <view class="weui-textarea-counter">0/200</view>  -->
     </view>
   </view>

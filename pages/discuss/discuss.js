@@ -120,16 +120,13 @@ Page(Object.assign({}, Zan.Field, {
   },
   getList: function () {
     const { openid } = wx.getStorageSync('openid');
-
     const _that = this;
-
     wx.showLoading({
       title: "加载中...",
       mask: true
     });
-
     wx.request({
-      url: `https://www.yhugo.cn/yhs/r6db/suglist?oid=${openid}`,
+      url: `https://www.yhugo.cn/yhs/r6db/suglist`,
       method: "GET",
       success: function (res) {
         if (res.data.statusCode == 200 && wx.getStorageSync('userInfo')) {
@@ -142,29 +139,39 @@ Page(Object.assign({}, Zan.Field, {
       }
     })
   },
-  //添加评论
-  comment: function (e) {
-      this.setData({
-        isComment: !this.data.isComment
-      })
-  },
-  //输入评论框  onChange
-  handleComment:function(e){
-      this.setData({
-        comment: e.detail.value
-      })
-  },
-  //提交评论
-  handleSubmitComment:function(){
-    const { comment } = this.data;
-    console.log(comment);
-  },
-  //删除发布的文章
-  delArt: function (e) {
-    const { id } = e.currentTarget.dataset;
+  //发布评论
+  handleSubmitComment:function(e){
 
+    const { value } = e.detail
+    console.log(value);
+    // wx.showLoading({
+    //   title: "加载中...",
+    //   mask: true
+    // });
+    // wx.request({
+    //   url: `http://localhost:9803/r6db/comment`,
+    //   method: "POST",
+    //   data: {
+    //     "cid": value._id,
+    //     "coid": openid,
+    //     "comment": value.comment,
+    //     "name": value.name,
+    //     "avator": value.avator
+    //   },
+    //   success: function (res) {
+    //     if (res.data.statusCode == 200) {
+    //       console.log();
+    //       // _that.setData({
+    //       //   commentList: res.data.data,
+    //       //   isComment: !_that.data.isComment
+    //       // })
+    //     }
+    //     wx.hideLoading();
+    //   }
+    // })
   },
 
+  //发布文章
   myEventListener: function (e) {
     const {value} = e.detail;
     const { openid } = wx.getStorageSync('openid');
@@ -203,6 +210,7 @@ Page(Object.assign({}, Zan.Field, {
       }
     })
   },
+  //删除文章
   deleteHandle:function(e){
     const { value } = e.detail;
     const { openid } = wx.getStorageSync('openid');
@@ -233,5 +241,11 @@ Page(Object.assign({}, Zan.Field, {
     }).catch(() => {
 
     })
+  },
+  contactAuthor:function(){
+    wx.previewImage({
+      urls: ["http://p86wmqat8.bkt.clouddn.com/yhugo/QQ图片20180525152618.jpg"] // 需要预览的图片http链接列表
+    })
+    
   }
 }));

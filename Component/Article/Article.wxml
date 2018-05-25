@@ -2,8 +2,8 @@
 <view class="zan-cell">
   <view class="zan-cell__bd">
     <view class="zan-cell__desc zan-cell-avator" style='float:left;'>
-      <!-- <image class='avator' src='{{item.avator}}'></image> -->
-      <open-data type="userAvatarUrl"></open-data>
+       <image class='avator' src='{{avator}}'></image> 
+      <!-- <open-data type="userAvatarUrl"></open-data> -->
     </view>
     <view class='sug-content'>
       {{content}}
@@ -17,17 +17,48 @@
   <!--  -->
   <view class='sug-action'>
     <view>
-      <text data-id='{{_id}}' class="zan-c-blue" bindtap='comment'>comment</text>
+      <text data-id='{{_id}}' class="zan-c-blue" bindtap='comment'>评论</text>
     </view>
-    <view>
-      <text data-id='{{_id}}' class="zan-c-blue" bindtap='delArt'>delete</text>
+    <view wx:if="{{cid===oid}}">
+      <text data-id='{{_id}}' class="zan-c-blue" bindtap='delArt'>删除</text>
+    </view>
+  </view>
+
+  <view class='sug-comment' wx:if="{{isComment}}">
+    <view class="zan-panel-title">共{{commentList.length}}条评论</view>
+    <view class="zan-panel">
+      <block wx:for='{{commentList}}' wx:key="{{index}}" wx:for-item="item">
+        <view class="zan-cell">
+          <view class="zan-cell__bd">
+            <view class='comment-header'>
+              <view class='comment-avator'>
+                <image src='{{item.avator}}'>
+                </image>
+                <view class='comment-name'>
+                  {{item.name}}
+                </view>
+              </view>
+              <view class='comment-time'>
+                {{item.createTime}}
+              </view>
+            </view>
+            <view class='comment-content'>
+              {{item.comment}}
+            </view>
+            <view class='comment-footer'>
+              点赞|举报
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+    <view class='comment'>
+      <textarea maxlength="-1" id="{{_id}}" bindinput='handleComment' value='{{comment}}' auto-height class="weui-textarea field" placeholder="输入评论"></textarea>
+      <text class='comment-btn' bindtap='handleSubmitComment'>评论</text>
     </view>
   </view>
 
   <!--  -->
-  <view wx:if="{{isComment}}" class='comment'>
-    <textarea maxlength="-1" bindinput='handleComment' value='{{comment}}' auto-height class="weui-textarea field" placeholder="输入评论"></textarea>
-    <text class='comment-btn' bindtap='handleSubmitComment'>评论</text>
-  </view>
+
 
 </view>

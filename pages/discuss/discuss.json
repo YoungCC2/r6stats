@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "反馈区",
+  "navigationBarTitleText": "讨论区",
   "usingComponents": {
     "field": "/Component/Field/field",
     "article":"/Component/Article/Article"

@@ -74,7 +74,7 @@
 .comment{
   display: block;
   width: 100%;
-  padding: 10px 15px;
+  /* padding: 10px 15px; */
 }
 .comment textarea{
   margin-right: 15px;
@@ -92,4 +92,46 @@
   border-radius: 5px;
   margin-top: 5px;
   color: #ffffff
+}
+
+
+.sug-comment{
+  width: 100%;
+}
+.sug-comment .zan-panel .zan-cell__bd{
+  display: flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.comment-header,.comment-content,.comment-footer{
+  width: 100%;
+}
+
+
+
+.comment-time{
+  float: right;
+}
+
+.comment-avator{
+  display: flex;
+  float: left;
+  justify-content:center;
+   flex-direction:row;
+}
+
+.comment-avator image{
+  display:block;
+  width: 20px;
+  height: 20px;
+}
+
+.comment-name{
+  height: 20px;
+  line-height: 20px;
+  display: block;
+}
+.comment-content{
+  margin: 5px 0 8px 0;
 }

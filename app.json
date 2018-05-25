@@ -1,5 +1,6 @@
 {
   "pages": [
+    
     "pages/index/index",
     "pages/data/data",
     "pages/logs/logs",
@@ -22,7 +23,7 @@
       },
       {
         "pagePath": "pages/discuss/discuss",
-        "text": "我",
+        "text": "讨论区",
         "iconPath": "./style/static/img/unnote.png",
         "selectedIconPath": "./style/static/img/note.png"
       }
