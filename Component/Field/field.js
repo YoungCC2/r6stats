@@ -35,8 +35,12 @@ Component({
         content: e.detail.value
       })
     },
-    handleSubmit() {
+    handleSubmit(e) {
       const { types, content, email } = this.data;
+      const { formId } = e.detail;
+      const { openid } = wx.getStorageSync('openid');
+      const { nickName, avatarUrl } = wx.getStorageSync('userInfo');
+
       var myEventDetail = {
         value:this.data 
       } // detail对象，提供给事件监听函数
@@ -47,7 +51,26 @@ Component({
       this.setData({
         content: "",
         email:""
+      });
+      
+      wx.request({
+        url: `https://www.yhugo.cn/yhs/r6db/postModelMessage`,
+        method: "POST",
+        data: {
+          "oid": openid,
+          "form_id": formId,
+          "user": nickName
+        },
+        success: function (res) {
+
+          const text = JSON.parse(res.data.text);
+          console.log(text);
+        }
       })
+    },
+    submit:function(e){
+        
+
     }
   }
 })

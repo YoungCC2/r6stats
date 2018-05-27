@@ -88,8 +88,9 @@ Component({
     },
     //提交评论
     handleSubmitComment: function () {
-      const { _id, comment, name, avator } = this.data;
+      const { _id, comment } = this.data;
       const { openid } = wx.getStorageSync('openid');
+      const { nickName, avatarUrl } = wx.getStorageSync('userInfo');
       const _that = this;
       if (comment == "") {
         wx.showToast({
@@ -100,6 +101,7 @@ Component({
         });
         return;
       }
+      console.log();
       wx.showLoading({
         title: "加载中...",
         mask: true
@@ -111,8 +113,8 @@ Component({
           "cid": _id,
           "coid": openid,
           "comment": comment,
-          "name": name,
-          "avator": avator
+          "name": nickName,
+          "avator": avatarUrl
         },
         success: function (res) {
           if (res.data.statusCode == 200) {
