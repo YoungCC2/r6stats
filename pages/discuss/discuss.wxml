@@ -3,14 +3,14 @@
 
 <view class='container'>
   <view class="zan-panel-title">讨论区</view>
-
   <!-- 列表区  -->
-  <view class="zan-panel z-list">
+  <view class="zan-panel zan-panel--without-border z-list">
     <view wx:if="{{!hasUserInfo && canIUse}}" class="zan-btns">
       <button class="zan-btn zan-btn--primary" open-type="getUserInfo" bindgetuserinfo="getUserInfo">授权并查看历史记录</button>
     </view>
     <block wx:for='{{sug}}' wx:key="{{index}}" wx:for-item="item">
-      <article bind:commentHandle="handleSubmitComment" bind:delHandle="deleteHandle" content="{{item.content}}" createTime="{{item.createTime}}" name="{{item.name}}" imgsrc = "{{item.imgs}}" avator="{{item.avator}}" shortContent="{{item.shortContent}}" _id="{{item._id}}" cid="{{item.oid}}"></article>
+      <article bind:commentHandle="handleSubmitComment" bind:delHandle="deleteHandle" content="{{item.content}}" createTime="{{item.createTime}}" name="{{item.name}}" imgsrc="{{item.imgs}}" avator="{{item.avator}}" shortContent="{{item.shortContent}}" _id="{{item._id}}"
+        cid="{{item.oid}}"></article>
     </block>
   </view>
 
@@ -24,8 +24,8 @@
   </view>
 </view>
 
-  <view wx:if="{{hasUserInfo}}" class='cover-ul'>
-    <view class='li'>
-      <image bindtap='handlePostArt' src='../../style/static/img/icons8-edit-file-64.png'></image>
-    </view>
+<view wx:if="{{hasUserInfo}}" class='cover-ul'>
+  <view class='li'>
+    <image bindtap='handlePostArt' src='../../style/static/img/icons8-edit-file-64.png'></image>
   </view>
+</view>

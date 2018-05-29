@@ -7,11 +7,11 @@
     </view>
     <view class='sug-content weui-uploader__bd'>
       <view class='word'>
-         
-        <text wx:if="{{!tapmore}}">
-            {{shortContent}}
-        </text>
-        <rich-text wx:if="{{tapmore}}" nodes="{{ content }}"></rich-text> 
+
+        <view wx:if="{{!tapmore}}">
+          {{shortContent}}
+        </view>
+        <rich-text wx:if="{{tapmore}}" nodes="{{ content }}"></rich-text>
         <!--  -->
       </view>
       <text class='tapmore' bindtap='tapmore'>{{tapText}}</text>
@@ -41,7 +41,7 @@
 
   <view class='sug-comment' wx:if="{{isComment}}">
     <view class="zan-panel-title">共{{commentList.length}}条评论</view>
-    <view class="zan-panel">
+    <view class="zan-panel zan-panel--without-border">
       <block wx:for='{{commentList}}' wx:key="{{index}}" wx:for-item="item">
         <view class="zan-cell">
           <view class="zan-cell__bd">
@@ -67,13 +67,17 @@
         </view>
       </block>
     </view>
-    <view class='comment'>
-      <textarea maxlength="-1" id="{{_id}}" bindinput='handleComment' value='{{comment}}'  class="weui-textarea field" placeholder="输入评论"></textarea>
-      <text class='comment-btn' bindtap='handleSubmitComment'>评论</text>
-    </view>
   </view>
 
-  <!--  -->
+  <view wx:if="{{isComment}}" class='sug-comment-edit'>
+    <view class='zan-panel zan-panel--without-border'>
+      <view class='comment zan-field'>
+        <input placeholder-class="zan-field__placeholder" type='text' id="{{_id}}" bindinput='handleComment' value='{{comment}}' class="zan-field__input zan-cell__bd" placeholder="输入评论"></input>
+        <!-- <view class='comment-btn' bindtap='handleSubmitComment'>评论</view> -->
 
-
+      </view>
+      <view class='comment-btn' bindtap='handleSubmitComment'>评论</view>
+    </view>
+  </view>
 </view>
+<view class='devll'></view>
