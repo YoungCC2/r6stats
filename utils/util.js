@@ -14,7 +14,7 @@ const formatNumber = n => {
   return n[1] ? n : '0' + n
 }
 
-const formatSecond = date =>{
+const formatSecond = date => {
   var secondTime = parseInt(date);// 秒
   var minuteTime = 0;// 分
   var hourTime = 0;// 小时
@@ -43,7 +43,58 @@ const formatSecond = date =>{
 
   return result;
 }
+
+let  fail = 0,success = 0;
+const imgSrcs = [];
+const failSrc = [];
+const uploadImgs = (data, resolve) => {
+  if (data.length == 0) {
+    resolve({
+      fail: failSrc,
+      success: imgSrcs
+    });
+  } else {
+    wx.uploadFile({
+      url: 'https://www.yhugo.cn/yh/qiniu/statUpload', //仅为示例，非真实的接口地址
+      filePath: data[0],
+      name: 'inputFile',
+      formData: {
+        
+      },
+      success: function (res) {
+        success++;
+        data.shift();
+        imgSrcs.push(JSON.parse(res.data).path);
+      },
+      fail:function(err){
+        fail++;
+        failSrc.push(data[0]);
+        data.shift(data[0]);
+      },
+      complete: function (res){
+        uploadImgs(data, resolve);
+      }
+    })
+  }
+}
+
+/**
+ * 
+ * @param {*} str
+ * 提取所有文本，展示答案简略形式 
+ */
+const removeHTMLTag = (str) => {
+  str = str.replace(/<\/?[^>]*>/g, ''); //去除HTML tag
+  str = str.replace(/[ | ]*\n/g, '\n'); //去除行尾空白
+  str = str.replace(/\n[\s| | ]*\r/g, '\n'); //去除多余空行
+  str = str.replace(/ /ig, '');//去掉 
+  str = str.slice(0, 65);
+  str = str + "...";
+  return str;
+}
 module.exports = {
   formatTime: formatTime,
-  formatSecond: formatSecond
+  formatSecond: formatSecond,
+  uploadImgs: uploadImgs,
+  removeHTMLTag: removeHTMLTag
 }

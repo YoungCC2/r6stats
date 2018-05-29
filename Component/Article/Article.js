@@ -31,6 +31,14 @@ Component({
     oid:{
       type:String,
       value: wx.getStorageSync('openid').openid
+    },
+    imgsrc:{
+      type:Array,
+      value:[]
+    },
+    shortContent:{
+      type:String,
+      value:''
     }
   },
 
@@ -40,7 +48,9 @@ Component({
   data: {
     comment: "",
     isComment: false,
-    commentList: []
+    commentList: [],
+    tapmore:false,
+    tapText:"查看更多"
   },
 
   /**
@@ -84,7 +94,24 @@ Component({
       var myEventOption = {
 
       } // 触发事件的选项
-      this.triggerEvent('delHandle', myEventDetail, myEventOption);
+      const that = this;
+      wx.showModal({
+        title: '确认？',
+        content: '确认删除文章,删除后无法恢复.',
+        confirmText: "删除",
+        cancelText: "取消",
+        success: function (res) {
+          console.log(res);
+          if (res.confirm) {
+            that.triggerEvent('delHandle', myEventDetail, myEventOption);
+            // console.log('用户点击主操作')
+          } else {
+            // console.log('用户点击辅助操作')
+          }
+        }
+      });
+      
+      
     },
     //提交评论
     handleSubmitComment: function () {
@@ -133,6 +160,21 @@ Component({
       this.setData({
         comment: value
       })
+    },
+    //预览图片
+    previewImage: function (e) {
+      wx.previewImage({
+        current: e.currentTarget.id, // 当前显示图片的http链接
+        urls: this.data.imgsrc // 需要预览的图片http链接列表
+      })
+    },
+    //查看更多
+    tapmore:function(){
+        this.setData({
+          tapmore: !this.data.tapmore,
+          tapText: !this.data.tapmore? "收起":"查看更多"
+        })
     }
+
   }
 })

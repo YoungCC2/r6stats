@@ -1,0 +1,52 @@
+<!--pages/postArticle/postArticle.wxml-->
+<view class='container'>
+
+  <view class='editField'>
+    <form report-submit='true' bindsubmit="handleSubmit" bindreset="formReset">
+      <view class='ope'>
+        <view class='cancel'>
+          <button bindtap='handleCancel' class="weui-btn mini-btn" type="default" size="mini">
+            <image src='../../style/static/img/icons8-delete-64.png'></image>
+            取消
+          </button>
+        </view>
+        <view class='send'>
+          <button form-type="submit" class="weui-btn mini-btn" type="default" size="mini">
+            <image src='../../style/static/img/icons8-email-send-64.png'></image>
+            发布
+          </button>
+        </view>
+        <view class='devll'></view>
+      </view>
+    </form>
+    <view class='edit'>
+      <textarea class='weui-textarea' adjust-position maxlength="-1" placeholder="输入内容" style="height: 6.3em" bindinput='textChangeEvent' value='{{content}}' />
+    </view>
+  </view>
+
+  <view class="weui-uploader">
+
+    <view class="weui-uploader__bd">
+      <view class="weui-uploader__files" id="uploaderFiles">
+        <block wx:for="{{files}}" wx:key="*this">
+          <view class="weui-uploader__file" bindtap="previewImage" id="{{item}}">
+            <image class="weui-uploader__img" src="{{item}}" mode="aspectFill" />
+          </view>
+        </block>
+        <!-- <view class="weui-uploader__file weui-uploader__file_status">
+          <image class="weui-uploader__img" src="../images/pic_160.png" mode="aspectFill" />
+          <view class="weui-uploader__file-content">
+            <icon type="warn" size="23" color="#F43530"></icon>
+          </view>
+        </view>
+        <view class="weui-uploader__file weui-uploader__file_status">
+          <image class="weui-uploader__img" src="../images/pic_160.png" mode="aspectFill" />
+          <view class="weui-uploader__file-content">50%</view>
+        </view> -->
+      </view>
+      <view class="weui-uploader__input-box">
+        <view class="weui-uploader__input" bindtap="chooseImage"></view>
+      </view>
+    </view>
+  </view>
+</view>

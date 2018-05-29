@@ -2,11 +2,26 @@
 <view class="zan-cell">
   <view class="zan-cell__bd">
     <view class="zan-cell__desc zan-cell-avator" style='float:left;'>
-       <image class='avator' src='{{avator}}'></image> 
+      <image class='avator' src='{{avator}}'></image>
       <!-- <open-data type="userAvatarUrl"></open-data> -->
     </view>
-    <view class='sug-content'>
-      {{content}}
+    <view class='sug-content weui-uploader__bd'>
+      <view class='word'>
+         
+        <text wx:if="{{!tapmore}}">
+            {{shortContent}}
+        </text>
+        <rich-text wx:if="{{tapmore}}" nodes="{{ content }}"></rich-text> 
+        <!--  -->
+      </view>
+      <text class='tapmore' bindtap='tapmore'>{{tapText}}</text>
+      <view class='word-img-ul weui-uploader__files'>
+        <block wx:for='{{imgsrc}}' wx:key="{{index}}" wx:for-item="item">
+          <view bindtap="previewImage" id="{{item}}" class='word-img-li weui-uploader__file'>
+            <image class='weui-uploader__img' mode="aspectFill" src='{{item}}'></image>
+          </view>
+        </block>
+      </view>
     </view>
     <view class='sug-footer'>
       <view class="zan-cell__desc zan-cell-name" style='float:left;border-right:1px solid #e5e5e5'>{{name}}</view>
@@ -53,7 +68,7 @@
       </block>
     </view>
     <view class='comment'>
-      <textarea maxlength="-1" id="{{_id}}" bindinput='handleComment' value='{{comment}}' auto-height class="weui-textarea field" placeholder="输入评论"></textarea>
+      <textarea maxlength="-1" id="{{_id}}" bindinput='handleComment' value='{{comment}}'  class="weui-textarea field" placeholder="输入评论"></textarea>
       <text class='comment-btn' bindtap='handleSubmitComment'>评论</text>
     </view>
   </view>

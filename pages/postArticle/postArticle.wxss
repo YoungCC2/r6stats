@@ -1,0 +1,63 @@
+/* pages/postArticle/postArticle.wxss */
+@import '../../style/weui.wxss';
+.container{
+  /* padding: 0 20px; */
+  height: 100%;
+  background-color: #10151D;
+  color: #ffffff;
+}
+
+.ope{
+  display: block;
+  padding: 8px 10px;
+  /* height: 22px; */
+  line-height: 22px;
+  overflow: hidden;
+  font-size: 14px;
+  background-color: #5d6c84;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+}
+
+.devll{
+  height: 1px;
+  background-color: #ffffff;
+  margin: 0 5px;
+  margin-top: 29px;
+  clear: both;
+}
+.cancel{
+  float: left;
+}
+
+.send{
+  color: #eab224;
+  float: right;
+  background: none;
+  border: none;
+}
+.weui-textarea{
+  clear: both;
+}
+.edit{
+  padding: 5px 10px;
+  background-color: #5d6c84;
+}
+
+.weui-uploader{
+  padding: 0 10px;
+  background-color: #5d6c84;
+}
+
+.ope button image{
+  height: 20px;
+  width: 20px;
+  display: block;
+  float: left;
+  margin-top: 5px;
+}
+
+.ope button{
+  background-color: #5d6c84;
+  border: 1px solid #ffffff;
+}

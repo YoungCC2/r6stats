@@ -1,6 +1,7 @@
 // pages/discuss/discuss.js
 const Zan = require('../../dist/index');
 const config = require('./config');
+const util = require('../../utils/util.js');
 const app = getApp()
 Page(Object.assign({}, Zan.Field, {
 
@@ -22,7 +23,7 @@ Page(Object.assign({}, Zan.Field, {
    */
   onLoad: function (options) {
 
-    this.getList();
+    
   },
 
   /**
@@ -36,7 +37,7 @@ Page(Object.assign({}, Zan.Field, {
    * 生命周期函数--监听页面显示
    */
   onShow: function () {
-
+    this.getList();
   },
 
   /**
@@ -247,5 +248,10 @@ Page(Object.assign({}, Zan.Field, {
       urls: ["http://p86wmqat8.bkt.clouddn.com/yhugo/QQ图片20180525152618.jpg"] // 需要预览的图片http链接列表
     })
     
+  },
+  handlePostArt:function(){
+    wx.navigateTo({
+      url: '../../pages/postArticle/postArticle'
+    })
   }
 }));

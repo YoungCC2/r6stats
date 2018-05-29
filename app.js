@@ -67,6 +67,8 @@ App({
     userInfo: null,
     stata:{},
     searchValue:"",
-    userstate:{}
+    userstate:{},
+    artImg:[],
+    updateData:null
   }
 })

@@ -1,7 +1,9 @@
 /* Component/Article/Article.wxss */
 @import '../../style/index.wxss';
-.zan-cell{
-  background-color: #10151D;
+
+@import '../../style/weui.wxss'
+.zan-cell {
+  background-color: #10151d;
 }
 
 .zan-cell-avator {
@@ -59,6 +61,7 @@
   height: 20px;
   margin-top: 5px;
   margin-bottom: -0px;
+  border-bottom: 0.5px solid #888;
 }
 
 .sug-action view {
@@ -69,69 +72,102 @@
   margin-right: 0;
 }
 
-
-
-.comment{
+/* .sug-action:last-child{
+  border-bottom: 0.5px solid #888;
+} */
+.comment {
   display: block;
   width: 100%;
   /* padding: 10px 15px; */
 }
-.comment textarea{
+
+.comment textarea {
   margin-right: 15px;
-  background-color: #F6F6F6;
-  color: #10151D;
-  float: left;  
+  background-color: #f6f6f6;
+  color: #10151d;
+  float: left;
   width: 95%;
   padding: 8px 8px;
+  height: 16px;
 }
-.comment .comment-btn{
+
+.comment .comment-btn {
   display: block;
   padding: 5px 8px;
   float: right;
-  background-color: #0084FF;
+  background-color: #0084ff;
   border-radius: 5px;
   margin-top: 5px;
-  color: #ffffff
+  color: #fff;
 }
 
-
-.sug-comment{
+.sug-comment {
   width: 100%;
 }
-.sug-comment .zan-panel .zan-cell__bd{
+
+.sug-comment .zan-panel .zan-cell__bd {
   display: flex;
-  flex-direction:column;
-  justify-content:center;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.comment-header,.comment-content,.comment-footer{
+.comment-header, .comment-content, .comment-footer {
   width: 100%;
 }
 
-
-
-.comment-time{
+.comment-time {
   float: right;
 }
 
-.comment-avator{
+.comment-avator {
   display: flex;
   float: left;
-  justify-content:center;
-   flex-direction:row;
+  justify-content: center;
+  flex-direction: row;
 }
 
-.comment-avator image{
-  display:block;
+.comment-avator image {
+  display: block;
   width: 20px;
   height: 20px;
 }
 
-.comment-name{
+.comment-name {
   height: 20px;
   line-height: 20px;
   display: block;
 }
-.comment-content{
+
+.comment-content {
   margin: 5px 0 8px 0;
+}
+
+.weui-uploader__img {
+  width: 69px;
+  height: 69px;
+}
+
+ .word-img-ul{
+  clear: both;
+} 
+
+.word {
+  white-space: normal;
+  word-break: break-word;
+  /* height: 6rem; */
+  overflow: hidden;
+}
+
+/* .an-content h2::after,
+.word::after,
+.briefing::after{
+    content:"\B7\B7\B7";
+} */
+.tapmore{
+  float: right;
+  color: #0084ff;
+  font-size: 12px;
+  line-height: 20px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
 }

@@ -10,19 +10,9 @@
       <button class="zan-btn zan-btn--primary" open-type="getUserInfo" bindgetuserinfo="getUserInfo">授权并查看历史记录</button>
     </view>
     <block wx:for='{{sug}}' wx:key="{{index}}" wx:for-item="item">
-      <article bind:commentHandle="handleSubmitComment" bind:delHandle="deleteHandle" content="{{item.content}}" createTime="{{item.createTime}}" name="{{item.name}}" avator="{{item.avator}}" _id="{{item._id}}" cid="{{item.oid}}"></article>
+      <article bind:commentHandle="handleSubmitComment" bind:delHandle="deleteHandle" content="{{item.content}}" createTime="{{item.createTime}}" name="{{item.name}}" imgsrc = "{{item.imgs}}" avator="{{item.avator}}" shortContent="{{item.shortContent}}" _id="{{item._id}}" cid="{{item.oid}}"></article>
     </block>
   </view>
-
-  <field types="1" bind:myevents="myEventListener"></field>
-
-  <!-- <view class="weui-footer weui-footer_fixed-bottom">
-    <view class="weui-footer__links">
-      <navigator url="" class="weui-footer__link">yh4063254@163.com</navigator>
-    </view>
-    <view class="weui-footer__text">Copyright ©2018 yhugo</view>
-  </view> -->
-
 
 
   <view class="weui-footer">
@@ -33,3 +23,9 @@
     <view class="weui-footer__text">Copyright © 2018 Foma</view>
   </view>
 </view>
+
+  <view wx:if="{{hasUserInfo}}" class='cover-ul'>
+    <view class='li'>
+      <image bindtap='handlePostArt' src='../../style/static/img/icons8-edit-file-64.png'></image>
+    </view>
+  </view>
