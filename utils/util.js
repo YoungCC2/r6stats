@@ -68,8 +68,8 @@ const uploadImgs = (data, resolve) => {
         imgSrcs.push(JSON.parse(res.data).path);
       },
       fail:function(err){
-        console.log(err)
-        fail++;
+        console.log(err);
+        fail++; 
         failSrc.push(data[0]);
         data.shift(data[0]);
       },
