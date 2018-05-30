@@ -6,7 +6,7 @@
     "pages/logs/logs",
     "pages/searchList/searchList",
     "pages/discuss/discuss",
-    "pages/lab/Lab"
+    "pages/Lab/Lab"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -29,7 +29,7 @@
         "selectedIconPath": "./style/static/img/note.png"
       },
       {
-        "pagePath": "pages/lab/Lab",
+        "pagePath": "pages/Lab/Lab",
         "text": "实验室",
         "iconPath": "./style/static/img/unlab.png",
         "selectedIconPath": "./style/static/img/lab.png"

@@ -43,10 +43,10 @@
   font-size: 0.8rem;
   font-weight: 600;
   padding-left: 25rpx;
-  color: #10151D;
+  color: #000000;
 }
 .placeholder{
-    color: #10151D;
+    color: #000000;
 }
 .search-bar__cancel-btn {
   text-align: center;

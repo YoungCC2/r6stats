@@ -3,6 +3,10 @@
 .container {
   height: 100%;
   background-color: #10151d;
-  color: #fff;
+  color: #000000;
   padding: 0 30px;
+}
+
+.zan-cell{
+  border-top: 1px solid #8e8e8e;
 }
