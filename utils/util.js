@@ -62,16 +62,19 @@ const uploadImgs = (data, resolve) => {
         
       },
       success: function (res) {
+        console.log(res, typeof res);
         success++;
         data.shift();
         imgSrcs.push(JSON.parse(res.data).path);
       },
       fail:function(err){
+        console.log(err)
         fail++;
         failSrc.push(data[0]);
         data.shift(data[0]);
       },
       complete: function (res){
+        console.log(res)
         uploadImgs(data, resolve);
       }
     })
