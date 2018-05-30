@@ -1,0 +1,8 @@
+/* pages/lab/Lab.wxss */
+
+.container {
+  height: 100%;
+  background-color: #10151d;
+  color: #fff;
+  padding: 0 30px;
+}

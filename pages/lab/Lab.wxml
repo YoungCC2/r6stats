@@ -1,0 +1,13 @@
+<!--pages/lab/Lab.wxml-->
+<view class='container'>
+  <view class="zan-panel-title">实验室</view>
+  <view class="zan-panel">
+    <view class="zan-cell">
+      <view class="zan-cell__bd">
+        <button open-type="contact" class="zan-btn zan-btn--small zan-btn--primary">客服消息</button>
+      </view>
+      <view class="zan-cell__ft"></view>
+    </view>
+
+  </view>
+</view>
