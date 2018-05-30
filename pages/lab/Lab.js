@@ -67,8 +67,10 @@ Page({
    * 连接房间
    */
   connectRoom:function(){
+    const dev = "ws://localhost:8081";
+    const pro = "wss://www.yhugo.cn/mnt"
     wx.connectSocket({
-      url: 'wss://www.yhugo.cn/mnt',
+      url: dev,
       data: {
         x: '',
         y: ''
@@ -95,7 +97,7 @@ Page({
 
     wx.onSocketMessage(function (res) {
       console.log('收到服务器内容：' + res.data);
-      wx.closeSocket();
+      // wx.closeSocket();
     });
 
     wx.onSocketClose(function (res) {
