@@ -21,6 +21,11 @@
       </view>
       <view class="zan-cell__ft">xx</view>
     </view>
-
+    <view class="zan-cell">
+      <view class="zan-cell__bd">
+        <button bindtap='news' class="zan-btn zan-btn--small zan-btn--primary">R6公告</button>
+      </view>
+      <view class="zan-cell__ft">关于彩虹6号的官方公告</view>
+    </view>
   </view>
 </view>
