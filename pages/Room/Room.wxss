@@ -1,0 +1,36 @@
+/* pages/Room/Room.wxss */
+.container{
+  height: 100%;
+  background-color: #10151D;
+  color: #000000;
+  padding: 0 30px;
+}
+.inputs{
+  width: 100%;
+  position: absolute;
+  bottom: 10rpx;
+
+}
+.inputs .zan-field input{
+  border:1px solid #8e8e8e;
+  color: #ffffff;
+}
+.inputs .zan-field{
+  width: 70%;
+  float: left;
+}
+.sendTtnv{
+  display: flex;
+  padding: 10px 0;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+}
+.sendTtnv button{
+  border-radius: 0;
+  /* background-color: #38f; */
+}
+.chatlist{
+  height: 80%;
+  overflow: auto;
+}

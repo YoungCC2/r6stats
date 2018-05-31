@@ -6,7 +6,8 @@
     "pages/logs/logs",
     "pages/searchList/searchList",
     "pages/discuss/discuss",
-    "pages/Lab/Lab"
+    "pages/Lab/Lab",
+    "pages/Room/Room"
   ],
   "window": {
     "backgroundTextStyle": "light",

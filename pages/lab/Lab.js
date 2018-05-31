@@ -67,43 +67,44 @@ Page({
    * 连接房间
    */
   connectRoom:function(){
-    const dev = "ws://localhost:8081";
-    const pro = "wss://www.yhugo.cn/mnt"
-    wx.connectSocket({
-      url: dev,
-      data: {
-        x: '',
-        y: ''
-      },
-      header: {
-        'content-type': 'application/json'
-      },
-      protocols: ['ws'],
-      method: "GET",
-      success:function(res){
-
-      }
+    wx.navigateTo({
+      url: '../Room/Room',
     })
+    // const dev = "ws://localhost:8081";
+    // const pro = "wss://www.yhugo.cn/mnt"
+    // wx.connectSocket({
+    //   url: dev,
+    //   data: {
+    //     x: '',
+    //     y: ''
+    //   },
+    //   header: {
+    //     'content-type': 'application/json'
+    //   },
+    //   protocols: ['ws'],
+    //   method: "GET",
+    //   success:function(res){
 
-    wx.onSocketOpen(function (res) {
-      console.log('WebSocket连接已打开！')
-      wx.sendSocketMessage({
-        data: "form  client",
-        success:function(res){
-          console.log(res)
-        }
-      })
-    })
+    //   }
+    // })
 
-    wx.onSocketMessage(function (res) {
-      console.log('收到服务器内容：' + res.data);
-      // wx.closeSocket();
-    });
+    // wx.onSocketOpen(function (res) {
+    //   console.log('WebSocket连接已打开！')
+    //   wx.sendSocketMessage({
+    //     data: "form  client",
+    //     success:function(res){
+    //       console.log(res)
+    //     }
+    //   })
+    // })
 
-    wx.onSocketClose(function (res) {
-      console.log('WebSocket 已关闭！')
-    })
+    // wx.onSocketMessage(function (res) {
+    //   console.log('收到服务器内容：' + res.data);
+    //   // wx.closeSocket();
+    // });
 
-
+    // wx.onSocketClose(function (res) {
+    //   console.log('WebSocket 已关闭！')
+    // })
   }
 })

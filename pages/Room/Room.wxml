@@ -1,0 +1,31 @@
+<!--pages/Room/Room.wxml-->
+<view class='container'>
+  <view class="zan-panel-title">聊天室</view>
+  <view class="zan-panel chatlist">
+    <view class="weui-article__section">
+      <view class="weui-article__h3">说明</view>
+      <view class="weui-article__p">
+        禁止讨论不友善的话题
+      </view>
+    </view>
+    <block wx:for="{{receive}}" wx:key="{{index}}" wx:for-item="item">
+      <view class="zan-cell" id="{{index}}">
+        <view class="zan-cell__bd">{{item.message}}</view>
+      </view>
+    </block>
+
+
+
+  </view>
+
+</view>
+
+<!--  -->
+<view class='inputs'>
+  <view class='zan-field'>
+    <input cursor-spacing="50" confirm-type="完成" placeholder-class="zan-field__placeholder" type='text' bindinput='handleComment' value='{{message}}' class="zan-field__input zan-cell__bd" placeholder="输入消息"></input>
+  </view>
+  <view class='sendTtnv'>
+    <button class="weui-btn mini-btn" type="primary" bindtap='handldpostMessage' size="mini">按钮</button>
+  </view>
+</view>

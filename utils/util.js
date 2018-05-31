@@ -71,7 +71,7 @@ const uploadImgs = (data, resolve) => {
         console.log(err);
         fail++; 
         failSrc.push(data[0]);
-        data.shift(data[0]);
+        data.shift();
       },
       complete: function (res){
         console.log(res)
