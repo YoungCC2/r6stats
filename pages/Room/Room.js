@@ -6,7 +6,9 @@ Page({
    */
   data: {
     message: "",
-    receive:[]
+    receive: [],
+    systemMsg: [],
+    count: 1
   },
 
   /**
@@ -20,18 +22,14 @@ Page({
     const that = this;
     wx.connectSocket({
       url: pro,
-      header: {
-        'content-type': 'application/json'
-      },
       protocols: ['protocol1'],
-      method: "GET",
-      success:function(res){
-          console.log(res,'success');
-          wx.showToast({
-            title: '成功进入',
-            icon: 'none',
-            duration: 1000
-          })
+      success: function (res) {
+        console.log(res, 'success');
+        wx.showToast({
+          title: '成功进入',
+          icon: 'none',
+          duration: 1000
+        })
       }
     })
 
@@ -53,13 +51,27 @@ Page({
     })
 
     wx.onSocketMessage(function (res) {
-      const { receive } = that.data;
-      receive.push(JSON.parse(res.data));
+      let { receive, systemMsg, count } = that.data;
+      const msg = JSON.parse(res.data);
+      switch (msg['types']) {
+        case "pending":
+          systemMsg = msg;
+          break;
+        case "ending":
+          systemMsg = msg;
+          break;
+        default:
+          receive.push(msg);
+          break;
+      }
+      count = msg.currentCount.length;
       that.setData({
-        receive: receive
+        receive: receive,
+        count: count,
+        systemMsg: systemMsg
       });
+      console.log(receive, receive.length, count);
     })
-
     wx.onSocketError(function (res) {
       console.log('WebSocket连接打开失败，请检查！', res)
     })
@@ -90,7 +102,7 @@ Page({
    * 生命周期函数--监听页面隐藏
    */
   onHide: function () {
-
+    console.log("1")
   },
 
   /**
@@ -132,8 +144,8 @@ Page({
     const { openid } = wx.getStorageSync('openid');
     const { nickName, avatarUrl } = wx.getStorageSync('userInfo');
     const that = this;
-    if (!message){
-      return ;
+    if (!message) {
+      return;
     }
     wx.onSocketOpen(function (res) {
       console.log('WebSocket连接已打开！')
@@ -147,12 +159,15 @@ Page({
         time: new Date().toLocaleString(),
         userInfo: wx.getStorageSync('userInfo')
       }),
-      success:function(e){
+      success: function (e) {
         that.setData({
-          message:""
+          message: ""
         })
       }
     }
     )
+  },
+  scroll: function (e) {
+    console.log(e)
   }
 })

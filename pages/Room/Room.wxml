@@ -8,18 +8,27 @@
         禁止讨论不友善的话题
       </view>
     </view>
-    <block wx:for="{{receive}}" wx:key="{{index}}" wx:for-item="item">
-      <view class="zan-cell" id="{{index}}">
-        <view class="zan-cell__bd">{{item.message}}</view>
-      </view>
-    </block>
-
-
-
+    <view class="zan-cell" id="{{index}}">
+      <view class="zan-cell__bd">当前在线{{count}}人</view>
+      <view class="zan-cell__bd">{{systemMsg.message}}</view>
+    </view>
+    <scroll-view class="chatWindows" scroll-into-view='cell_{{receive.length-1}}' scroll-y>
+      <!--  -->
+      <block wx:for="{{receive}}" wx:key="{{index}}" wx:for-item="item">
+        <view class="zan-cell" id="cell_{{index}}">
+          <view class="zan-cell__bds">
+            <image src='{{item.userInfo.avatarUrl}}' class='avator'></image>
+          </view>
+          <view class="zan-cell__bd">
+            <view class="zan-cell__text">{{item.message}}</view>
+            <view class="zan-cell__desc" style='float:left;margin-right:5px;'>{{item.userInfo.nickName}}</view>
+            <view class="zan-cell__desc" style='float:left'>{{item.time}}</view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
   </view>
-
 </view>
-
 <!--  -->
 <view class='inputs'>
   <view class='zan-field'>

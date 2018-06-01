@@ -32,5 +32,21 @@
 }
 .chatlist{
   height: 80%;
-  overflow: auto;
+  position: relative;
+}
+.chatWindows{
+  height: 75%;
+}
+.chatlist  .zan-cell:last-child{
+  color: #c5ec5e;
+  margin-bottom: 10px;
+}
+.zan-cell__bds{
+  display: flex;
+  align-items:center;
+  margin-right: 5px;
+}
+.avator{
+  width: 33px;
+  height: 33px;
 }
