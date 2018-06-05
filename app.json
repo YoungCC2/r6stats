@@ -7,7 +7,8 @@
     "pages/searchList/searchList",
     "pages/discuss/discuss",
     "pages/Lab/Lab",
-    "pages/Room/Room"
+    "pages/Room/Room",
+    "pages/Notice/Notice"
   ],
   "window": {
     "backgroundTextStyle": "light",

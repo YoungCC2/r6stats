@@ -106,5 +106,10 @@ Page({
     // wx.onSocketClose(function (res) {
     //   console.log('WebSocket 已关闭！')
     // })
+  },
+  news:function(){
+    wx.navigateTo({
+      url: '../Notice/Notice',
+    })
   }
 })
