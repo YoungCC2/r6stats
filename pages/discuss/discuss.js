@@ -122,23 +122,26 @@ Page(Object.assign({}, Zan.Field, {
   getList: function () {
     const { openid } = wx.getStorageSync('openid');
     const _that = this;
-    wx.showLoading({
-      title: "加载中...",
-      mask: true
-    });
-    wx.request({
-      url: `https://www.yhugo.cn/yhs/r6db/suglist`,
-      method: "GET",
-      success: function (res) {
-        if (res.data.statusCode == 200 && wx.getStorageSync('userInfo')) {
-          _that.setData({
-            sug: res.data.data,
-            hasUserInfo: true
-          });
-        }
-        wx.hideLoading();
-      }
-    })
+    // wx.showLoading({
+    //   title: "加载中...",
+    //   mask: true
+    // });
+    // wx.request({
+    //   url: `https://www.yhugo.cn/yhs/r6db/suglist`,
+    //   method: "GET",
+    //   success: function (res) {
+    //     if (res.data.statusCode == 200 && wx.getStorageSync('userInfo')) {
+    //       _that.setData({
+    //         sug: res.data.data,
+    //         hasUserInfo: true
+    //       });
+    //     }
+    //     wx.hideLoading();
+    //   },
+    //   fail:function(){
+    //     wx.hideLoading();
+    //   }
+    // })
   },
   //发布评论
   handleSubmitComment:function(e){
