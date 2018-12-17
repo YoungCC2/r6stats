@@ -1,12 +1,14 @@
 <!--index.wxml-->
 <import src="/dist/toptips/index.wxml" />
 <view class="container">
-  <view class='search-bar__box'>
+  <!-- <view class='search-bar__box'>
     <image class='searchIcon' src="../../style/static/img/icons8-search-96.png"></image>
     <input type="text" class='searchValue' bindinput='onChange' placeholder-class="placeholder" value='' placeholder="输入玩家名称"></input>
     <view class="search-bar__cancel-btn" bindtap='searchHandle'>查询一下</view>
+  </view> -->
+  <view class='pause-tips'>
+    因违反欧盟《通用数据保护条例（GDPR）》中对于玩家个人信息保护的相关规定。小程序的数据支持网站www.r6db.com站，已经宣布关闭,暂不能为各位玩家提供数据查询,暂时关闭战绩查询功能.
   </view>
-
   <!-- <dialog id='dialog' title='我是标题' content='恭喜你，学会了小程序组件' cancelText='知道了' confirm='谢谢你' bind:cancelEvent="_cancelEvent" bind:confirmEvent="_confirmEvent">
   </dialog>
   <button type="primary" bindtap="showDialog"> ClickMe! </button> -->
