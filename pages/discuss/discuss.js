@@ -246,9 +246,11 @@ Page(Object.assign({}, Zan.Field, {
 
     })
   },
-  contactAuthor:function(){
+  contactAuthor:function(e){
+    console.log(e);
+    const src = e.target.dataset.src;
     wx.previewImage({
-      urls: ["http://p86wmqat8.bkt.clouddn.com/yhugo/QQ图片20180525152618.jpg"] // 需要预览的图片http链接列表
+      urls: [src] // 需要预览的图片http链接列表
     })
     
   },

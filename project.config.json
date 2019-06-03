@@ -12,6 +12,8 @@
 	"appid": "wx8ce6563ecc47c9a5",
 	"projectname": "r6Stats",
 	"isGameTourist": false,
+	"simulatorType": "wechat",
+	"simulatorPluginLibVersion": {},
 	"condition": {
 		"search": {
 			"current": -1,

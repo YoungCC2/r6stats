@@ -6,14 +6,14 @@
     "pages/logs/logs",
     "pages/searchList/searchList",
     "pages/discuss/discuss",
-    "pages/lab/lab",
+    "pages/Lab/Lab",
     "pages/Room/Room",
     "pages/Notice/Notice"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#10151D",
-    "navigationBarTitleText": "彩虹6号助手",
+    "navigationBarBackgroundColor": "#1ba784",
+    "navigationBarTitleText": "笑林广记",
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
@@ -22,21 +22,22 @@
         "pagePath": "pages/index/index",
         "iconPath": "./style/static/img/unsearch.png",
         "selectedIconPath": "./style/static/img/search.png",
-        "text": "首页"
+        "text": "煤区"
       },
       {
         "pagePath": "pages/discuss/discuss",
-        "text": "讨论区",
+        "text": "煤图",
         "iconPath": "./style/static/img/unnote.png",
         "selectedIconPath": "./style/static/img/note.png"
       },
       {
-        "pagePath": "pages/lab/lab",
-        "text": "实验室",
+        "pagePath": "pages/Lab/Lab",
+        "text": "更多",
         "iconPath": "./style/static/img/unlab.png",
         "selectedIconPath": "./style/static/img/lab.png"
       }
     ],
     "selectedColor": "#10151D"
-  }
+  },
+  "sitemapLocation": "sitemap.json"
 }

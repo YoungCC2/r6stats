@@ -1,13 +1,13 @@
 /**app.wxss**/
-@import 'style/weui.wxss';
-@import 'style/index.wxss';
+/* @import 'style/weui.wxss'; */
+/* @import 'style/index.wxss'; */
 
 page {
   font-size: 16px;
   font-family: -apple-system-font, Helvetica Neue, Helvetica, sans-serif;
   height: 100%;  
-  background-color: #10151D;
-  background-image: url("http://static.yhugo.cn/yhugo/sixge.png");
+  background-color: #1ba784;
+  /* background-image: url("http://static.yhugo.cn/yhugo/sixge.png"); */
   background-repeat: no-repeat;
   background-size: 100% 100%;
   background-position: center center; 

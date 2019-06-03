@@ -2,26 +2,12 @@
 <import src="/dist/field/index.wxml" />
 
 <view class='container'>
-  <view class="zan-panel-title">讨论区</view>
   <!-- 列表区  -->
-  <view class="zan-panel zan-panel--without-border z-list">
-    <view wx:if="{{!hasUserInfo && canIUse}}" class="zan-btns">
-      <button class="zan-btn zan-btn--primary" open-type="getUserInfo" bindgetuserinfo="getUserInfo">授权并查看历史记录</button>
-    </view>
-    <block wx:for='{{sug}}' wx:key="{{index}}" wx:for-item="item">
-      <article bind:commentHandle="handleSubmitComment" bind:delHandle="deleteHandle" content="{{item.content}}" createTime="{{item.createTime}}" name="{{item.name}}" imgsrc="{{item.imgs}}" avator="{{item.avator}}" shortContent="{{item.shortContent}}" _id="{{item._id}}"
-        cid="{{item.oid}}"></article>
-    </block>
+  <view class='imgview'>
+    <image bindtap='contactAuthor' data-src='https://pic1.zhimg.com/80/7dd863c4b0e7ae5a2505bdb202db72a3_hd.jpg' src='https://pic1.zhimg.com/80/7dd863c4b0e7ae5a2505bdb202db72a3_hd.jpg'></image>
   </view>
 
-
-  <view class="weui-footer">
-    <view class="weui-footer__links">
-      <text bindtap='contactAuthor' url="" class="weui-footer__link">关于作者</text>
-      <text url="" class="weui-footer__link">xxxxx</text>
-    </view>
-    <view class="weui-footer__text">Copyright © 2018 Foma</view>
-  </view>
+  
 </view>
 
 <view wx:if="{{hasUserInfo}}" class='cover-ul'>
