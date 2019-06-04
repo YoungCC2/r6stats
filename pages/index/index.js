@@ -1,9 +1,8 @@
 //index.js
-var Zan = require('../../dist/index');
 //获取应用实例
 const app = getApp()
 
-Page(Object.assign({}, Zan.TopTips,{
+Page({
   data: {
     motto: 'Hello World',
     userInfo: {},
@@ -105,4 +104,4 @@ Page(Object.assign({}, Zan.TopTips,{
     console.log('你点击了确定');
     this.dialog.hideDialog();
   }
-}))
+})

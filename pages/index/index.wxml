@@ -1,9 +1,6 @@
 <!--index.wxml-->
-<import src="/dist/toptips/index.wxml" />
 <view class="container">
   <view class='pause-tips'>
     welcome
   </view>
 </view>
-
-<template is="zan-toptips" data="{{ zanTopTips }}"></template>

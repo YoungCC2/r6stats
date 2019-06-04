@@ -1,13 +1,16 @@
 <!--pages/discuss/discuss.wxml-->
-<import src="/dist/field/index.wxml" />
 
 <view class='container'>
   <!-- 列表区  -->
   <view class='imgview'>
-    <image bindtap='contactAuthor' data-src='https://pic1.zhimg.com/80/7dd863c4b0e7ae5a2505bdb202db72a3_hd.jpg' src='https://pic1.zhimg.com/80/7dd863c4b0e7ae5a2505bdb202db72a3_hd.jpg'></image>
+    <image mode="widthFix" bindtap='contactAuthor' data-src='https://static.yhugo.cn/erik-mclean-1642798-unsplash.jpg' src='https://static.yhugo.cn/erik-mclean-1642798-unsplash.jpg'></image>
   </view>
-
-  
+  <view class='imgview'>
+    <image mode="widthFix" bindtap='contactAuthor' data-src='https://static.yhugo.cn/HoooiiyON4s.jpg' src='https://static.yhugo.cn/HoooiiyON4s.jpg'></image>
+  </view>
+  <view class='imgview'>
+    <image mode="widthFix" bindtap='contactAuthor' data-src='https://static.yhugo.cn/neven-krcmarek-157763-unsplash.jpg' src='https://static.yhugo.cn/neven-krcmarek-157763-unsplash.jpg'></image>
+  </view>
 </view>
 
 <view wx:if="{{hasUserInfo}}" class='cover-ul'>

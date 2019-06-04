@@ -2,9 +2,7 @@
   "pages": [
     "pages/index/index",
     "pages/postArticle/postArticle",
-    "pages/data/data",
     "pages/logs/logs",
-    "pages/searchList/searchList",
     "pages/discuss/discuss",
     "pages/Lab/Lab",
     "pages/Room/Room",

@@ -1,7 +1,6 @@
 {
   "navigationBarTitleText": "煤图",
   "usingComponents": {
-    "field": "/Component/Field/field",
-    "article":"/Component/Article/Article"
+
   }
 }
