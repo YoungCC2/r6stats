@@ -1,6 +1,16 @@
 <!--index.wxml-->
 <view class="container">
-  <view class='pause-tips'>
-    welcome
+  <view class='body-view'>
+    <view class='body-view-header'>
+      <text class='time-author'>By Frouse  - 4/6/2019 16:00</text>
+    </view>
+    <!--  -->
+    <view class='body-view-context'>
+      Today, after getting home from work late last night and feeling lazy, I'd put my leftover dinner in the microwave, spoon and all. I wake up to find one of the kids started the microwave and it blew up because of the metal spoon. FML
+    </view>
+    <view class='body-view-footer'>
+        <button type="primary" size="mini" plain='{{false}}'> primary </button>
+        <button type="primary" size="mini" plain='{{false}}'> primary </button>
+      </view>
   </view>
 </view>

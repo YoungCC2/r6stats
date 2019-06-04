@@ -1,5 +1,10 @@
 /**index.wxss**/
 
+.container {
+  display: block;
+  padding: 0 30rpx;
+}
+
 .userinfo {
   display: flex;
   flex-direction: column;
@@ -21,111 +26,23 @@
   margin-top: 200px;
 }
 
-.search-bar__box {
-  /* margin-top: 460rpx; */
-  /* padding: 2px 0; */
+.body-view-header{
+  height: 42rpx;
+  line-height: 42rpx;
+}
+
+.body-view-context text{
+  line-height: 10rpx;
+}
+
+.time-author{
+  font-size: 24rpx;
+}
+
+.body-view-context{
+  height: 300rpx;
+}
+
+.body-view-footer{
   display: flex;
-  flex-direction: row;
-  border: 1px solid #10151D;
-  border-radius: 15rpx;
-}
-
-.search-bar__box image {
-  width: 134rpx;
-  height: 82rpx;
-  padding: 0 10rpx;
-  border-right: 1px solid #10151D;
-}
-
-.search-bar__box input {
-  width: 100%;
-  padding: 15.5rpx 0px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding-left: 25rpx;
-  color: #000000;
-}
-.placeholder{
-    color: #000000;
-}
-.search-bar__cancel-btn {
-  text-align: center;
-  width: 250rpx;
-  color: #10151D;
-  /* margin-top: 5rpx; */
-  /* margin-right: 10rpx; */
-  height: 70rpx;
-  line-height: 70rpx;
-  font-size: 0.8rem;
-  font-weight: 400;
-  background-color: #eab224;
-  border-radius: 5px;
-  padding: 3px 3px;
-  box-shadow: 0px 0px 2px #aaa;
-}
-
-.container {
-  padding: 0 30rpx;
-}
-
-.zan-col {
-  /* background-color: #39a9ed; */
-  font-size: 12px;
-  color: #fff;
-  padding: 15rpx 0;
-}
-
-.zan-col:nth-child(even) {
-  /* background-color: #66c6f2; */
-}
-
-.data-panel {
-  background-color: rgba(234, 178, 36, 0.8);
-  padding: 25rpx 18rpx 18rpx 18rpx;
-}
-
-.panel-header {
-  border-left: 12rpx solid #66c6f2;
-  padding: 0 8rpx;
-}
-
-.panel-content {
-  padding: 15rpx 15rpx;
-}
-
-/*  */
-
-.data-icon {
-  margin: 10rpx 0 0 5rpx;
-  width: 40rpx;
-  height: 40rpx;
-  padding: 3px;
-  border: 2px solid #eab224;
-  border-radius: 5px;
-  float: left;
-}
-
-.data-icon image {
-  display: block;
-  width: 40rpx;
-  height: 40rpx;
-}
-
-.data-text {
-  width: 100rpx;
-  float: right;
-}
-
-.data-text>text {
-  width: 100rpx;
-  height: 40rpx;
-  line-height: 40rpx;
-  float: left;
-  color: #000;
-  text-align: center;
-}
-
-.container {
-  display: block;
-  padding-top: 460rpx;
 }
