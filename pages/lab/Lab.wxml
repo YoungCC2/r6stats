@@ -1,31 +1,4 @@
 <!--pages/lab/Lab.wxml-->
 <view class='container'>
-  <view class="zan-panel-title">实验室</view>
-  <view class="zan-panel">
-    <view class="weui-article__section">
-      <view class="weui-article__h3">说明</view>
-      <view class="weui-article__p">
-        实验室是为了测试新功能的效果而存在.假若在使用过程中有任何提议可以反馈在讨论区.
-      </view>
-    </view>       
-
-    <view class="zan-cell">
-      <view class="zan-cell__bd">
-        <button open-type="contact" class="zan-btn zan-btn--small zan-btn--primary">客服消息</button>
-      </view>
-      <view class="zan-cell__ft">联系线上客服</view>
-    </view>
-    <view class="zan-cell">
-      <view class="zan-cell__bd">
-        <button bindtap='connectRoom' class="zan-btn zan-btn--small zan-btn--primary">进入聊天室</button>
-      </view>
-      <view class="zan-cell__ft">xx</view>
-    </view>
-    <view class="zan-cell">
-      <view class="zan-cell__bd">
-        <button bindtap='news' class="zan-btn zan-btn--small zan-btn--primary">R6公告</button>
-      </view>
-      <view class="zan-cell__ft">关于彩虹6号的官方公告</view>
-    </view>
-  </view>
+  敬请期待
 </view>

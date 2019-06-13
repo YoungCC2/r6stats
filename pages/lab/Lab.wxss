@@ -1,12 +1,9 @@
 /* pages/lab/Lab.wxss */
 
 .container {
-  height: 100%;
-  background-color: #10151d;
-  color: #000000;
-  padding: 0 30px;
-}
-
-.zan-cell{
-  border-top: 1px solid #8e8e8e;
+  background-color: #1ba784;
+  color: #fff;
+  padding: 0 15px;
+  position: relative;
+  padding-bottom: 50px;
 }

@@ -2,19 +2,18 @@
 
 <view class='container'>
   <!-- 列表区  -->
-  <view class='imgview'>
-    <image mode="widthFix" bindtap='contactAuthor' data-src='https://static.yhugo.cn/erik-mclean-1642798-unsplash.jpg' src='https://static.yhugo.cn/erik-mclean-1642798-unsplash.jpg'></image>
-  </view>
-  <view class='imgview'>
-    <image mode="widthFix" bindtap='contactAuthor' data-src='https://static.yhugo.cn/HoooiiyON4s.jpg' src='https://static.yhugo.cn/HoooiiyON4s.jpg'></image>
-  </view>
-  <view class='imgview'>
-    <image mode="widthFix" bindtap='contactAuthor' data-src='https://static.yhugo.cn/neven-krcmarek-157763-unsplash.jpg' src='https://static.yhugo.cn/neven-krcmarek-157763-unsplash.jpg'></image>
-  </view>
+  <block wx:for="{{sug}}" wx:key="{{index}}" wx:for-item="item">
+    <view class='imgview'>
+      <image mode="widthFix" 
+             bindtap='contactAuthor' 
+             data-src="{{item.key}}" 
+             src="{{item.key}}"></image>
+    </view>
+  </block>
 </view>
 
-<view wx:if="{{hasUserInfo}}" class='cover-ul'>
+<!-- <view wx:if="{{hasUserInfo}}" class='cover-ul'>
   <view class='li'>
     <image bindtap='handlePostArt' src='../../style/static/img/icons8-edit-file-64.png'></image>
   </view>
-</view>
+</view> -->

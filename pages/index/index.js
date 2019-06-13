@@ -9,7 +9,8 @@ Page({
     hasUserInfo: false,
     canIUse: wx.canIUse('button.open-type.getUserInfo'),
     searchValue:"",
-    stata:{}
+    stata:{},
+    postList: []
   },
   //事件处理函数
   bindViewTap: function() {
@@ -44,6 +45,17 @@ Page({
       //   }
       // })
     }
+    const _this = this;
+    wx.request({
+      url: `https://www.yhugo.cn/yhs/fml/postlist`,
+      method: "GET",
+      success: function (res) {
+        console.log(res);
+        _this.setData({
+          postList: res.data
+        })
+      }
+    })
   },
   searchHandle:function(){
     const { searchValue} = this.data;

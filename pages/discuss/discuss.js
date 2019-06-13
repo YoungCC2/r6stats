@@ -19,8 +19,8 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function(options) {
-
-
+    this.getList();
+    
   },
 
   /**
@@ -34,7 +34,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow: function() {
-    this.getList();
+    
   },
 
   /**
@@ -89,7 +89,11 @@ Page({
       this.getList();
 
     } else {
-      this.showZanTopTips('用户拒绝进入');
+      wx.showToast({
+        title: "用户拒绝进入",
+        icon: none,
+        duration: 2000
+      });
     }
   },
   getList: function() {
@@ -97,26 +101,26 @@ Page({
       openid
     } = wx.getStorageSync('openid');
     const _that = this;
-    // wx.showLoading({
-    //   title: "加载中...",
-    //   mask: true
-    // });
-    // wx.request({
-    //   url: `https://www.yhugo.cn/yhs/r6db/suglist`,
-    //   method: "GET",
-    //   success: function (res) {
-    //     if (res.data.statusCode == 200 && wx.getStorageSync('userInfo')) {
-    //       _that.setData({
-    //         sug: res.data.data,
-    //         hasUserInfo: true
-    //       });
-    //     }
-    //     wx.hideLoading();
-    //   },
-    //   fail:function(){
-    //     wx.hideLoading();
-    //   }
-    // })
+    wx.showLoading({
+      title: "加载中...",
+      mask: true
+    });
+    wx.request({
+      url: `https://www.yhugo.cn/yh/qiniu/qiniuget`,
+      method: "GET",
+      success: function (res) {
+        if (res.statusCode == 200 ) {
+          _that.setData({
+            sug: res.data,
+            hasUserInfo: true
+          });
+        }
+        wx.hideLoading();
+      },
+      fail:function(){
+        wx.hideLoading();
+      }
+    })
   },
   //发布评论
   handleSubmitComment: function(e) {
@@ -125,31 +129,7 @@ Page({
       value
     } = e.detail
     console.log(value);
-    // wx.showLoading({
-    //   title: "加载中...",
-    //   mask: true
-    // });
-    // wx.request({
-    //   url: `http://localhost:9803/r6db/comment`,
-    //   method: "POST",
-    //   data: {
-    //     "cid": value._id,
-    //     "coid": openid,
-    //     "comment": value.comment,
-    //     "name": value.name,
-    //     "avator": value.avator
-    //   },
-    //   success: function (res) {
-    //     if (res.data.statusCode == 200) {
-    //       console.log();
-    //       // _that.setData({
-    //       //   commentList: res.data.data,
-    //       //   isComment: !_that.data.isComment
-    //       // })
-    //     }
-    //     wx.hideLoading();
-    //   }
-    // })
+  
   },
 
   //发布文章
