@@ -65,34 +65,21 @@
   padding-bottom: 8rpx;
 }
 
-.body-view-sign>view{
-  display: block;
-  text-align: center;
-  width: 200rpx;
-  border-radius: 6rpx;
-  color: #ffffff;
-  font-size: 24rpx;
-  box-shadow: 0 2px 3px rgba(10,10,10,.1), 0 0 0 1px rgba(10,10,10,.1);
-}
-
-.body-view-sign>view>text{
-  display: inline-block;
-  height: 60rpx;
-  line-height: 60rpx;
-  margin-right: 6rpx;
-}
-
-.body-view-sign>view>image{
-  width: 32rpx;
-  height: 32rpx;
-  vertical-align: middle;
-}
 .body-view-sign>view:first-child{
-  background-color: #207f4c;
+  width: 300rpx;
 }
 
 .body-view-sign>view:last-child{
-  background-color: #68b88e;
+  width: 200rpx;
+}
+
+.body-view-sign>view{
+  /* display: block; */
+  /* text-align: center; */
+  /* width: 200rpx; */
+  border-radius: 6rpx;
+  color: #ffffff;
+  box-shadow: 0 2px 3px rgba(10,10,10,.1), 0 0 0 1px rgba(10,10,10,.1);
 }
 
 .body-view-footer{
@@ -106,4 +93,37 @@
   color: #ffffff;
   padding: 6rpx 8rpx;
   border-radius: 5rpx;
+}
+
+.sign_btn{
+  display: flex;
+  flex-direction: row;
+}
+
+.sign_btn>view{
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  font-size: 24rpx;
+}
+
+.sign_btn>view:first-child{
+  flex: 2;
+  width: 300rpx;
+  /* background-color: #207f4c; */
+  border-top-left-radius: 6rpx;
+  border-bottom-left-radius: 6rpx;
+}
+
+.agree_btn{
+  background-color: #207f4c;
+}
+
+.deserved_btn{
+  background-color: #68b88e;
+}
+.sign_btn>view:last-child{
+  flex: 1;
+  background-color: #eee;
+  color: #333;
 }

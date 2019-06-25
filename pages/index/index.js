@@ -55,6 +55,12 @@ Page({
           postList: res.data
         })
       }
+    });
+
+    wx.getSystemInfo({
+      success: (res)=>{
+        console.log(res);
+      }
     })
   },
   searchHandle:function(){
@@ -74,8 +80,6 @@ Page({
       url: `https://www.yhugo.cn/yhs/r6db/findPlayer?name=${searchValue}`,
       method:"GET",
       success: function (res){
-
-        
         if (res.data.length === 0){
           wx.showToast({
             title: `未找到${searchValue}的信息`,
@@ -111,9 +115,62 @@ Page({
     console.log('你点击了取消');
     this.dialog.hideDialog();
   },
-  //确认事件
-  _confirmEvent() {
-    console.log('你点击了确定');
-    this.dialog.hideDialog();
+  //点击agree
+  onAgree: function(e){
+    const data = e.currentTarget.dataset;
+    console.log(data);
+    const { postList } = this.data;
+    postList.map((item,index)=>{
+      if (item["uid"] == data["item"]){
+        item["agreeCount"] += 1;
+      }
+    })
+
+    this.setData({
+      postList 
+    })
+    wx.request({
+      url: "https://www.yhugo.cn/yhs/fml/signposts",
+      method: "POST",
+      data: {
+        "type": "agree",
+        "uid": data["item"]
+      },
+      header: {
+        "content-type": "application/json"
+      },
+      success: function(res){
+        console.log(res);
+      }
+    })
+  },
+  //
+  onDes: function(e){
+    const data = e.currentTarget.dataset;
+    console.log(data)
+    const { postList } = this.data;
+    postList.map((item, index) => {
+      if (item["uid"] == data["item"]) {
+        item["deserved"] += 1;
+      }
+    })
+
+    this.setData({
+      postList
+    })
+    wx.request({
+      url: "https://www.yhugo.cn/yhs/fml/signposts",
+      method: "POST",
+      data: {
+        "type": "deserved",
+        "uid": data["item"]
+      },
+      header: {
+        "content-type": "application/json"
+      },
+      success: function (res) {
+        console.log(res);
+      }
+    })
   }
 })

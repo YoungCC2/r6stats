@@ -11,13 +11,13 @@
         {{item.content}}
       </view>
       <view class='body-view-sign'>
-        <view>
-          <text>喜闻乐见</text> 😁
-          <!-- <image src='../../style/static/img/hilarious.png'></image> -->
+        <view bindtap="onAgree" class='sign_btn' data-item='{{item.uid}}'>
+          <view class='agree_btn'>喜闻乐见😂</view>
+          <view>{{item["agreeCount"]}}</view>
         </view>
-        <view>
-          <text>该！</text> 😜
-          <!-- <image src='../../style/static/img/hilarious.png'></image> -->
+        <view bindtap="onDes"  class='sign_btn' data-item='{{item.uid}}'>
+          <view class='deserved_btn'>该！🙄</view>
+          <view>{{item["deserved"]}}</view>
         </view>
       </view>
       <view class='body-view-footer'>
