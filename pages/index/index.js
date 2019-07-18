@@ -8,8 +8,7 @@ Page({
     userInfo: {},
     hasUserInfo: false,
     canIUse: wx.canIUse('button.open-type.getUserInfo'),
-    searchValue:"",
-    stata:{},
+    animation: "",
     postList: []
   },
   //事件处理函数
@@ -63,86 +62,54 @@ Page({
       }
     })
   },
-  searchHandle:function(){
-    const { searchValue} = this.data;
-    
-    if (searchValue === "" || searchValue.length <= 2 ){
-      this.showZanTopTips('玩家名不能太短.');
-      return ;
-    }
-    const that = this;
-    wx.showLoading({
-      title:"获取中",
-      mask: true
-    });
-
-    wx.request({
-      url: `https://www.yhugo.cn/yhs/r6db/findPlayer?name=${searchValue}`,
-      method:"GET",
-      success: function (res){
-        if (res.data.length === 0){
-          wx.showToast({
-            title: `未找到${searchValue}的信息`,
-            icon:"none",
-            duration:3000
-          })
-        }else{
-          app.globalData.stata = res.data;
-          app.globalData.searchValue = searchValue;
-          wx.navigateTo({
-            url: '../../pages/searchList/searchList',
-            success:function(){
-              wx.hideLoading();
-            }
-          })
-        }
-      }
-    })
-  },
-  onChange:function(e){
-    this.setData({
-      searchValue: e.detail.value
-    })
-  },
   onReady: function () {
     //获得dialog组件
-    this.dialog = this.selectComponent("#dialog");
-  },
-
-  showDialog() {
-    this.dialog.showDialog();
-  }, _cancelEvent() {
-    console.log('你点击了取消');
-    this.dialog.hideDialog();
-  },
-  //点击agree
-  onAgree: function(e){
-    const data = e.currentTarget.dataset;
-    console.log(data);
-    const { postList } = this.data;
-    postList.map((item,index)=>{
-      if (item["uid"] == data["item"]){
-        item["agreeCount"] += 1;
-      }
-    })
-
-    this.setData({
-      postList 
-    })
-    wx.request({
-      url: "https://www.yhugo.cn/yhs/fml/signposts",
-      method: "POST",
-      data: {
-        "type": "agree",
-        "uid": data["item"]
-      },
-      header: {
-        "content-type": "application/json"
-      },
+    this.animation = wx.createAnimation({
+      duration: 1000,
+      timingFunction: "linear",
+      delay: 0,
+      transformOrigin: '50% 50% 0',
       success: function(res){
         console.log(res);
       }
     })
+  },
+  
+  rotate: function (){
+    this.animation.rotateY(360).step();
+    this.setData({
+      animation: this.animation.export()
+    })
+  },
+  //点击agree
+  onAgree: function(e){
+    this.rotate()
+    // const data = e.currentTarget.dataset;
+    // console.log(data);
+    // const { postList } = this.data;
+    // postList.map((item,index)=>{
+    //   if (item["uid"] == data["item"]){
+    //     item["agreeCount"] += 1;
+    //   }
+    // })
+
+    // this.setData({
+    //   postList 
+    // })
+    // wx.request({
+    //   url: "https://www.yhugo.cn/yhs/fml/signposts",
+    //   method: "POST",
+    //   data: {
+    //     "type": "agree",
+    //     "uid": data["item"]
+    //   },
+    //   header: {
+    //     "content-type": "application/json"
+    //   },
+    //   success: function(res){
+    //     console.log(res);
+    //   }
+    // })
   },
   //
   onDes: function(e){

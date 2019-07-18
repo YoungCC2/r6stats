@@ -1,17 +1,12 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/postArticle/postArticle",
-    "pages/logs/logs",
-    "pages/discuss/discuss",
-    "pages/Lab/Lab",
-    "pages/Room/Room",
-    "pages/Notice/Notice"
+    "pages/discuss/discuss"
   ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#1ba784",
-    "navigationBarTitleText": "笑林广记",
+    "navigationBarTitleText": "煤区",
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
@@ -27,12 +22,6 @@
         "text": "煤图",
         "iconPath": "./style/static/img/unnote.png",
         "selectedIconPath": "./style/static/img/note.png"
-      },
-      {
-        "pagePath": "pages/Lab/Lab",
-        "text": "更多",
-        "iconPath": "./style/static/img/unlab.png",
-        "selectedIconPath": "./style/static/img/lab.png"
       }
     ],
     "selectedColor": "#10151D"

@@ -6,8 +6,9 @@
     <view class='imgview'>
       <image mode="widthFix" 
              bindtap='contactAuthor' 
-             data-src="{{item.key}}" 
-             src="{{item.key}}"></image>
+             data-src="{{item.src}}" 
+             src="{{item.src}}"></image>
+      
     </view>
   </block>
 </view>
