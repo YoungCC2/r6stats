@@ -8,7 +8,6 @@ Page({
     userInfo: {},
     hasUserInfo: false,
     canIUse: wx.canIUse('button.open-type.getUserInfo'),
-    animation: "",
     postList: []
   },
   //事件处理函数
@@ -50,6 +49,19 @@ Page({
       method: "GET",
       success: function (res) {
         console.log(res);
+        // 为每个元素设置animation
+        res.data.map((item, index) => {
+          item["animation"] = wx.createAnimation({
+            duration: 1000,
+            timingFunction: "linear",
+            delay: 0,
+            transformOrigin: '50% 50% 0',
+            success: function (res) {
+              console.log(res);
+            }
+          })
+        });
+        // 
         _this.setData({
           postList: res.data
         })
@@ -63,16 +75,7 @@ Page({
     })
   },
   onReady: function () {
-    //获得dialog组件
-    this.animation = wx.createAnimation({
-      duration: 1000,
-      timingFunction: "linear",
-      delay: 0,
-      transformOrigin: '50% 50% 0',
-      success: function(res){
-        console.log(res);
-      }
-    })
+
   },
   
   rotate: function (){
@@ -81,21 +84,30 @@ Page({
       animation: this.animation.export()
     })
   },
+  translateY: function (e){
+    // this.animation.translateY(-30).rotateX(180).opacity(0).step();
+    // this.setData({
+    //   animation: this.animation.export()
+    // })
+  },
   //点击agree
   onAgree: function(e){
-    this.rotate()
-    // const data = e.currentTarget.dataset;
-    // console.log(data);
-    // const { postList } = this.data;
-    // postList.map((item,index)=>{
-    //   if (item["uid"] == data["item"]){
-    //     item["agreeCount"] += 1;
-    //   }
-    // })
+    // this.translateY()
+    const data = e.currentTarget.dataset;
+    console.log(data);
+    const { postList } = this.data;
+    let reg = 0;
+    reg += 360;
+    postList.map((item,index)=>{
+      if (item["uid"] == data["item"]){
+        item["agreeCount"] += 1;
+        item["animation"].rotateX(reg).step();
+      }
+    })
 
-    // this.setData({
-    //   postList 
-    // })
+    this.setData({
+      postList 
+    })
     // wx.request({
     //   url: "https://www.yhugo.cn/yhs/fml/signposts",
     //   method: "POST",
