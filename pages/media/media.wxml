@@ -1,0 +1,9 @@
+<!--pages/media/media.wxml-->
+<view class="container">
+  <view class="sc">
+    <video id="myVideo" class='video-play' src="https://aweme.snssdk.com/aweme/v1/playwm/?s_vid=93f1b41336a8b7a442dbf1c29c6bbc56e31d878d0f6fabe55b7d24de0686fac26d0d2b5fbf854b0d203f1e5117a7e13f281d34283cfa24c3eb78a0b0eb346a91&line=0"
+    controls show-mute-btn enable-play-gesture></video>
+  </view>
+
+
+</view>

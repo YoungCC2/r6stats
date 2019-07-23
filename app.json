@@ -1,7 +1,8 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/discuss/discuss"
+    "pages/discuss/discuss",
+    "pages/media/media"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -22,6 +23,12 @@
         "text": "煤图",
         "iconPath": "./style/static/img/unnote.png",
         "selectedIconPath": "./style/static/img/note.png"
+      },
+      {
+        "pagePath": "pages/media/media",
+        "text": "煤矿",
+        "iconPath": "./style/static/img/unlab.png",
+        "selectedIconPath": "./style/static/img/lab.png"
       }
     ],
     "selectedColor": "#10151D"

@@ -1,0 +1,14 @@
+/* pages/media/media.wxss */
+.container {
+  display: block;
+  padding: 0 30rpx;
+  /* padding-top: 40rpx; */
+  padding-bottom: 64rpx;
+}
+
+.video-play{
+
+}
+.sc{
+  text-align: center;
+}

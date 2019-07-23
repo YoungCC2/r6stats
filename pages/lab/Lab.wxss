@@ -1,9 +1,0 @@
-/* pages/lab/Lab.wxss */
-
-.container {
-  background-color: #1ba784;
-  color: #fff;
-  padding: 0 15px;
-  position: relative;
-  padding-bottom: 50px;
-}
