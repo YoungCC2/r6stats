@@ -134,85 +134,11 @@ Page({
 
   //发布文章
   myEventListener: function(e) {
-    const {
-      value
-    } = e.detail;
-    const {
-      openid
-    } = wx.getStorageSync('openid');
-    const {
-      nickName,
-      avatarUrl
-    } = wx.getStorageSync('userInfo');
-    console.log(e);
-    const _that = this;
-    if (value.content == "") {
-      wx.showToast({
-        title: '请输入内容',
-        icon: 'loading',
-        duration: 1000,
-        mask: true
-      });
-      return;
-    }
-    wx.showLoading({
-      title: "正在提交...",
-      mask: true
-    });
-    wx.request({
-      url: 'https://www.yhugo.cn/yhs/r6db/suggest',
-      method: "POST",
-      data: {
-        title: "",
-        content: value.content,
-        oid: openid,
-        name: nickName,
-        avator: avatarUrl,
-        email: value.email
-      },
-      success: function(res) {
-        wx.hideLoading();
-        _that.setData({
-          sug: res.data.data
-        })
-      }
-    })
+    
   },
   //删除文章
   deleteHandle: function(e) {
-    const {
-      value
-    } = e.detail;
-    const {
-      openid
-    } = wx.getStorageSync('openid');
-    const _that = this;
-    wx.showLoading({
-      title: "加载中...",
-      mask: true
-    });
-    const wxRequest = new Promise((resolve, reject) => {
-      wx.request({
-        url: `https://www.yhugo.cn/yhs/r6db/delete?id=${value}&oid=${openid}`,
-        method: "GET",
-        success: function(res) {
-          console.log(res);
-          if (res.data.statusCode == 10000) {
-            resolve(res.data.doc);
-          } else {
-            reject();
-          }
-          wx.hideLoading();
-        }
-      })
-    })
-    wxRequest.then((res) => {
-      _that.setData({
-        sug: res
-      })
-    }).catch(() => {
-
-    })
+    
   },
   contactAuthor: function(e) {
     console.log(e);

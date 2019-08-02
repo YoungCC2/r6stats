@@ -5,14 +5,14 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    douyin:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-
+    this.getList();
   },
 
   /**
@@ -62,5 +62,28 @@ Page({
    */
   onShareAppMessage: function () {
 
-  }
+  },
+  getList: function () {
+    const _that = this;
+    wx.showLoading({
+      title: "加载中...",
+      mask: true
+    });
+    wx.request({
+      url: `https://www.yhugo.cn/yhs/fml/lastVideo`,
+      method: "GET",
+      success: function (res) {
+        console.log(res);
+        if (res.statusCode == 200) {
+          _that.setData({
+            douyin: res.data[0]
+          });
+        }
+        wx.hideLoading();
+      },
+      fail: function () {
+        wx.hideLoading();
+      }
+    })
+  },
 })
