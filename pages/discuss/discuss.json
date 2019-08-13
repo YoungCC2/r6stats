@@ -1,6 +1,6 @@
 {
   "navigationBarTitleText": "煤图",
-  "usingComponents": {
-
-  }
+  "backgroundTextStyle": "light",
+  "enablePullDownRefresh": true,
+  "usingComponents": {}
 }

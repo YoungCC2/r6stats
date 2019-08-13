@@ -1,5 +1,7 @@
 {
   "navigationBarTitleText": "煤区",
+  "backgroundTextStyle": "light",
+  "enablePullDownRefresh": true,
   "usingComponents": {
   }
 }

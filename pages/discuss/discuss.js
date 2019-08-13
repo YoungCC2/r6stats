@@ -72,6 +72,32 @@ Page({
 
   },
 
+  /**
+   * 
+   */
+  onPullDownRefresh: function() {
+    const _that = this;
+    wx.request({
+      url: `https://www.yhugo.cn/yh/qiniu/qiniuget`,
+      method: "GET",
+      success: function (res) {
+        if (res.statusCode == 200) {
+          _that.setData({
+            sug: res.data,
+            hasUserInfo: true
+          });
+        }
+      },
+      fail: function () {
+      },
+      complete:function() {
+        wx.stopPullDownRefresh();
+      }
+    })
+  },
+  /**
+   * 
+   */
   getUserInfo: function(e) {
     console.log(e);
     //getUserInfo

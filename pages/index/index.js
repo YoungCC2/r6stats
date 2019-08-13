@@ -16,6 +16,38 @@ Page({
       url: '../logs/logs'
     })
   },
+  onPullDownRefresh: function(){
+    //开始下拉刷新
+    const _this = this;
+    wx.request({
+      url: `https://www.yhugo.cn/yhs/fml/postlist`,
+      method: "GET",
+      success: function (res) {
+        // console.log(res);
+        // 为每个元素设置animation
+        res.data.map((item, index) => {
+          item["animation"] = wx.createAnimation({
+            duration: 1000,
+            timingFunction: "linear",
+            delay: 0,
+            transformOrigin: '50% 50% 0',
+            success: function (res) {
+              console.log(res);
+            }
+          })
+        });
+        // 
+        _this.setData({
+          postList: res.data
+        });
+      },
+      complete: function(){
+        //关闭下拉刷新
+        wx.stopPullDownRefresh();
+      }
+    });
+    // wx.startPullDownRefresh()
+  },
   onLoad: function () {
     if (app.globalData.userInfo) {
       this.setData({
