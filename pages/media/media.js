@@ -64,26 +64,26 @@ Page({
 
   },
   getList: function () {
-    const _that = this;
-    wx.showLoading({
-      title: "加载中...",
-      mask: true
-    });
-    wx.request({
-      url: `https://www.yhugo.cn/yhs/fml/lastVideo`,
-      method: "GET",
-      success: function (res) {
-        console.log(res);
-        if (res.statusCode == 200) {
-          _that.setData({
-            douyin: res.data[0]
-          });
-        }
-        wx.hideLoading();
-      },
-      fail: function () {
-        wx.hideLoading();
-      }
-    })
+    // const _that = this;
+    // wx.showLoading({
+    //   title: "加载中...",
+    //   mask: true
+    // });
+    // wx.request({
+    //   url: `https://www.yhugo.cn/yhs/fml/lastVideo`,
+    //   method: "GET",
+    //   success: function (res) {
+    //     console.log(res);
+    //     if (res.statusCode == 200) {
+    //       _that.setData({
+    //         douyin: res.data[0]
+    //       });
+    //     }
+    //     wx.hideLoading();
+    //   },
+    //   fail: function () {
+    //     wx.hideLoading();
+    //   }
+    // })
   },
 })

@@ -1,9 +1,10 @@
 <!--pages/media/media.wxml-->
 <view class="container">
-  <view class="sc">
+  <!-- <view class="sc">
     <video id="myVideo" class='video-play' src="{{douyin.mediaUrl}}"
     controls show-mute-btn enable-play-gesture></video>
-  </view>
+  </view> -->
+  
 
 
 </view>
