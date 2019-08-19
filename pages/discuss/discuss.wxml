@@ -6,8 +6,8 @@
     <view class='imgview'>
       <image mode="widthFix" 
              bindtap='contactAuthor' 
-             data-src="{{item.src}}" 
-             src="{{item.src}}"></image>
+             data-src="https://static.yhugo.cn/{{item.link}}" 
+             src="https://static.yhugo.cn/{{item.link}}"></image>
       
     </view>
   </block>

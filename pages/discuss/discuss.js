@@ -78,7 +78,7 @@ Page({
   onPullDownRefresh: function() {
     const _that = this;
     wx.request({
-      url: `https://www.yhugo.cn/yh/qiniu/qiniuget`,
+      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200) {
@@ -132,7 +132,7 @@ Page({
       mask: true
     });
     wx.request({
-      url: `https://www.yhugo.cn/yh/qiniu/qiniuget`,
+      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200 ) {
