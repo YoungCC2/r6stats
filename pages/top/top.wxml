@@ -1,0 +1,11 @@
+<!--pages/top/top.wxml-->
+<!-- <text>pages/top/top.wxml</text> -->
+<view class='container'>
+  <view class='imgview'>
+      <image 
+        mode="widthFix" 
+        bindtap='contactAuthor' 
+        data-src="https://static.yhugo.cn/yhugo/IMG_20190611_134310.jpg" 
+        src="https://static.yhugo.cn/yhugo/IMG_20190611_134310.jpg"></image>
+    </view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "煤矿",
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#1ba784",
+  "enablePullDownRefresh": true,
+  "usingComponents": {}
+}
