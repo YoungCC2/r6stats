@@ -1,6 +1,7 @@
 /**app.wxss**/
-/* @import 'style/weui.wxss'; */
+@import 'style/weui.wxss';
 /* @import 'style/index.wxss'; */
+
 
 page {
   font-size: 16px;

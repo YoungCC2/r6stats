@@ -8,11 +8,13 @@ Page({
    */
   data: {
     sug: [],
+    grids: [0, 1, 2, 3, 4, 5, 6, 7, 8],
     userInfo: null,
     hasUserInfo: false,
     canIUse: wx.canIUse('button.open-type.getUserInfo'),
     comment: "",
-    isComment: false
+    isComment: false,
+    type: "bt"
   },
 
   /**
@@ -51,13 +53,7 @@ Page({
 
   },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function() {
-
-  },
-
+ 
   /**
    * 页面上拉触底事件的处理函数
    */
@@ -72,13 +68,15 @@ Page({
 
   },
 
-  /**
-   * 
+   /**
+   * 页面相关事件处理函数--监听用户下拉动作
    */
+
   onPullDownRefresh: function() {
     const _that = this;
+    const { type } = this.data;
     wx.request({
-      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1`,
+      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200) {
@@ -131,8 +129,9 @@ Page({
       title: "加载中...",
       mask: true
     });
+    const { type } = this.data;
     wx.request({
-      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1`,
+      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200 ) {
@@ -177,6 +176,35 @@ Page({
   handlePostArt: function() {
     wx.navigateTo({
       url: '../../pages/postArticle/postArticle'
+    })
+  },
+
+  //typeHandle
+  typeHandle: function(e) {
+    const type = e.target.dataset.type;
+    wx.showLoading({
+      title: "加载中...",
+      mask: true
+    });
+    const _that = this;
+    wx.request({
+      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
+      method: "GET",
+      success: function (res) {
+        if (res.statusCode == 200) {
+          _that.setData({
+            sug: res.data,
+            hasUserInfo: true
+          });
+        }
+      },
+      fail: function () {
+        wx.hideLoading();
+      },
+      complete: function () {
+        wx.stopPullDownRefresh();
+        wx.hideLoading();
+      }
     })
   }
 });

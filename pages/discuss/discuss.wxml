@@ -1,16 +1,24 @@
 <!--pages/discuss/discuss.wxml-->
 
 <view class='container'>
-  <!-- 列表区  -->
-  <block wx:for="{{sug}}" wx:key="{{index}}" wx:for-item="item">
-    <view class='imgview'>
-      <image mode="widthFix" 
-             bindtap='contactAuthor' 
-             data-src="https://static.yhugo.cn/{{item.link}}" 
-             src="https://static.yhugo.cn/{{item.link}}"></image>
-      
+    <view class="page__hd">
+        <view class="weui-flex">
+            <view class="weui-flex__item"><view data-type='bt' bindtap='typeHandle' class="placeholder">煤壁纸</view></view>
+            <view class="weui-flex__item"><view data-type='sd' bindtap='typeHandle' class="placeholder">煤沙雕</view></view>
+        </view>
     </view>
-  </block>
+    <view class="page__bd">
+  <!-- 列表区  -->
+        <block wx:for="{{sug}}" wx:key="{{index}}" wx:for-item="item">
+          <view class='imgview'>
+            <image mode="widthFix" 
+                  bindtap='contactAuthor' 
+                  data-src="https://static.yhugo.cn/{{item.link}}" 
+                  src="https://static.yhugo.cn/{{item.link}}"></image>
+          </view>
+        </block>
+    </view>
+
 </view>
 
 <!-- <view wx:if="{{hasUserInfo}}" class='cover-ul'>
