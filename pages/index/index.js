@@ -140,20 +140,20 @@ Page({
     this.setData({
       postList 
     })
-    // wx.request({
-    //   url: "https://www.yhugo.cn/yhs/fml/signposts",
-    //   method: "POST",
-    //   data: {
-    //     "type": "agree",
-    //     "uid": data["item"]
-    //   },
-    //   header: {
-    //     "content-type": "application/json"
-    //   },
-    //   success: function(res){
-    //     console.log(res);
-    //   }
-    // })
+    wx.request({
+      url: "https://www.yhugo.cn/yhs/fml/signposts",
+      method: "POST",
+      data: {
+        "type": "agree",
+        "uid": data["item"]
+      },
+      header: {
+        "content-type": "application/json"
+      },
+      success: function(res){
+        console.log(res);
+      }
+    })
   },
   //
   onDes: function(e){
