@@ -20,59 +20,59 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function(options) {
+  onLoad: function (options) {
     this.getList();
-    
+
   },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function() {
+  onReady: function () {
 
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function() {
-    
+  onShow: function () {
+
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function() {
+  onHide: function () {
 
   },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function() {
+  onUnload: function () {
 
   },
 
- 
+
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function() {
+  onReachBottom: function () {
 
   },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function() {
+  onShareAppMessage: function () {
 
   },
 
-   /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
+  /**
+  * 页面相关事件处理函数--监听用户下拉动作
+  */
 
-  onPullDownRefresh: function() {
+  onPullDownRefresh: function () {
     const _that = this;
     const { type } = this.data;
     wx.request({
@@ -88,7 +88,7 @@ Page({
       },
       fail: function () {
       },
-      complete:function() {
+      complete: function () {
         wx.stopPullDownRefresh();
       }
     })
@@ -96,7 +96,7 @@ Page({
   /**
    * 
    */
-  getUserInfo: function(e) {
+  getUserInfo: function (e) {
     console.log(e);
     //getUserInfo
     if (e.detail.errMsg === "getUserInfo:ok") {
@@ -120,7 +120,7 @@ Page({
       });
     }
   },
-  getList: function() {
+  getList: function () {
     const {
       openid
     } = wx.getStorageSync('openid');
@@ -134,7 +134,7 @@ Page({
       url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
       method: "GET",
       success: function (res) {
-        if (res.statusCode == 200 ) {
+        if (res.statusCode == 200) {
           _that.setData({
             sug: res.data,
             hasUserInfo: true
@@ -142,30 +142,30 @@ Page({
         }
         wx.hideLoading();
       },
-      fail:function(){
+      fail: function () {
         wx.hideLoading();
       }
     })
   },
   //发布评论
-  handleSubmitComment: function(e) {
+  handleSubmitComment: function (e) {
 
     const {
       value
     } = e.detail
     console.log(value);
-  
+
   },
 
   //发布文章
-  myEventListener: function(e) {
-    
+  myEventListener: function (e) {
+
   },
   //删除文章
-  deleteHandle: function(e) {
-    
+  deleteHandle: function (e) {
+
   },
-  contactAuthor: function(e) {
+  contactAuthor: function (e) {
     console.log(e);
     const src = e.target.dataset.src;
     wx.previewImage({
@@ -173,38 +173,47 @@ Page({
     })
 
   },
-  handlePostArt: function() {
+  handlePostArt: function () {
     wx.navigateTo({
       url: '../../pages/postArticle/postArticle'
     })
   },
 
   //typeHandle
-  typeHandle: function(e) {
-    const type = e.target.dataset.type;
-    wx.showLoading({
-      title: "加载中...",
-      mask: true
-    });
-    const _that = this;
-    wx.request({
-      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
-      method: "GET",
-      success: function (res) {
-        if (res.statusCode == 200) {
-          _that.setData({
-            sug: res.data,
-            hasUserInfo: true
-          });
+  typeHandle: function (e) {
+    const types = e.target.dataset.type;
+    const { type } = this.data;
+    console.log(types, type);
+    if (types != type) {
+      this.setData({
+        type: types
+      })
+      wx.showLoading({
+        title: "加载中...",
+        mask: true
+      });
+      const _that = this;
+      wx.request({
+        url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
+        method: "GET",
+        success: function (res) {
+          if (res.statusCode == 200) {
+            _that.setData({
+              sug: res.data,
+              hasUserInfo: true
+            });
+          }
+        },
+        fail: function () {
+          wx.hideLoading();
+        },
+        complete: function () {
+          wx.stopPullDownRefresh();
+          wx.hideLoading();
         }
-      },
-      fail: function () {
-        wx.hideLoading();
-      },
-      complete: function () {
-        wx.stopPullDownRefresh();
-        wx.hideLoading();
-      }
-    })
+      })
+    }
+
+
   }
 });
