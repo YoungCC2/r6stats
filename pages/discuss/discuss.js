@@ -183,36 +183,40 @@ Page({
   typeHandle: function (e) {
     const types = e.target.dataset.type;
     const { type } = this.data;
-    console.log(types, type);
-    if (types != type) {
-      this.setData({
-        type: types
-      })
-      wx.showLoading({
-        title: "加载中...",
-        mask: true
-      });
-      const _that = this;
-      wx.request({
-        url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
-        method: "GET",
-        success: function (res) {
-          if (res.statusCode == 200) {
-            _that.setData({
-              sug: res.data,
-              hasUserInfo: true
-            });
-          }
-        },
-        fail: function () {
-          wx.hideLoading();
-        },
-        complete: function () {
-          wx.stopPullDownRefresh();
-          wx.hideLoading();
-        }
-      })
+    if (types == type) {
+      console.log("==")
+      return;
     }
+    console.log("xx")
+    this.setData({
+      type: types
+    })
+
+    console.log(types);
+    wx.showLoading({
+      title: "加载中...",
+      mask: true
+    });
+    const _that = this;
+    wx.request({
+      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${types}`,
+      method: "GET",
+      success: function (res) {
+        if (res.statusCode == 200) {
+          _that.setData({
+            sug: res.data,
+            hasUserInfo: true
+          });
+        }
+      },
+      fail: function () {
+        wx.hideLoading();
+      },
+      complete: function () {
+        wx.stopPullDownRefresh();
+        wx.hideLoading();
+      }
+    })
 
 
   }
