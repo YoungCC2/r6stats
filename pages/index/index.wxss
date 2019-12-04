@@ -141,3 +141,14 @@
   display: inline-block;
   padding: 0rpx 0;
 }
+
+
+.demo-text-2{
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 14rpx;
+  background-color: #207f4c;
+  position: fixed;
+  bottom: 120rpx;
+  right: 15px;
+}

@@ -8,7 +8,9 @@ Page({
     userInfo: {},
     hasUserInfo: false,
     canIUse: wx.canIUse('button.open-type.getUserInfo'),
-    postList: []
+    postList: [],
+    bottomCount: 1,
+    totalPage: 0
   },
   //事件处理函数
   bindViewTap: function() {
@@ -18,34 +20,35 @@ Page({
   },
   onPullDownRefresh: function(){
     //开始下拉刷新
-    const _this = this;
-    wx.request({
-      url: `https://www.yhugo.cn/yhs/fml/postlist`,
-      method: "GET",
-      success: function (res) {
-        // console.log(res);
-        // 为每个元素设置animation
-        res.data.map((item, index) => {
-          item["animation"] = wx.createAnimation({
-            duration: 1000,
-            timingFunction: "linear",
-            delay: 0,
-            transformOrigin: '50% 50% 0',
-            success: function (res) {
-              console.log(res);
-            }
-          })
-        });
-        // 
-        _this.setData({
-          postList: res.data
-        });
-      },
-      complete: function(){
-        //关闭下拉刷新
-        wx.stopPullDownRefresh();
-      }
-    });
+    // const _this = this;
+    // wx.request({
+    //   // url: `https://www.yhugo.cn/yhs/fml/postlist`,
+    //   url: `http://127.0.0.1:3001/app/getFmlList?page=1&size=10`,
+    //   method: "GET",
+    //   success: function (res) {
+    //     // console.log(res);
+    //     // 为每个元素设置animation
+    //     res.data["data"]["list"].map((item, index) => {
+    //       item["animation"] = wx.createAnimation({
+    //         duration: 1000,
+    //         timingFunction: "linear",
+    //         delay: 0,
+    //         transformOrigin: '50% 50% 0',
+    //         success: function (res) {
+    //           console.log(res);
+    //         }
+    //       })
+    //     });
+    //     // 
+    //     _this.setData({
+    //       postList: res.data["data"]["list"]
+    //     });
+    //   },
+    //   complete: function(){
+    //     //关闭下拉刷新
+    //     wx.stopPullDownRefresh();
+    //   }
+    // });
     // wx.startPullDownRefresh()
   },
   onLoad: function () {
@@ -76,13 +79,15 @@ Page({
       // })
     }
     const _this = this;
+    const { bottomCount } = this.data;
     wx.request({
-      url: `https://www.yhugo.cn/yhs/fml/postlist`,
+      // url: `https://www.yhugo.cn/yhs/fml/postlist`,
+      url: `http://127.0.0.1:3001/app/getFmlList?page=${bottomCount}&size=10`,
       method: "GET",
       success: function (res) {
-        console.log(res);
+        // console.log(res);
         // 为每个元素设置animation
-        res.data.map((item, index) => {
+        res.data["data"]["list"].map((item, index) => {
           item["animation"] = wx.createAnimation({
             duration: 1000,
             timingFunction: "linear",
@@ -95,7 +100,9 @@ Page({
         });
         // 
         _this.setData({
-          postList: res.data
+          postList: res.data["data"]["list"],
+          bottomCount: 1,
+          totalPage: res.data["data"]["total"]/10
         })
       }
     });
@@ -181,6 +188,53 @@ Page({
       },
       success: function (res) {
         console.log(res);
+      }
+    })
+  },
+  //底部刷新
+  onReachBottom: function(e){
+    let { bottomCount, postList, totalPage } = this.data;
+    if (totalPage == bottomCount){
+      return ;
+    }
+    bottomCount++;
+    const _this = this;
+    wx.request({
+      // url: `https://www.yhugo.cn/yhs/fml/postlist`,
+      url: `http://127.0.0.1:3001/app/getFmlList?page=${bottomCount}&size=10`,
+      method: "GET",
+      success: function (res) {
+        console.log(res);
+        // 为每个元素设置animation
+        res.data["data"]["list"].map((item, index) => {
+          item["animation"] = wx.createAnimation({
+            duration: 1000,
+            timingFunction: "linear",
+            delay: 0,
+            transformOrigin: '50% 50% 0',
+            success: function (res) {
+              console.log(res);
+            }
+          })
+        });
+        // 
+        _this.setData({
+          postList: [
+            ...postList,
+            ...res.data["data"]["list"]
+          ],
+          bottomCount: bottomCount
+        })
+      }
+    });
+
+  },
+  //回到顶部
+  onTop: function(e){
+    wx.pageScrollTo({
+      scrollTop: 0,
+      success: function(){
+
       }
     })
   }

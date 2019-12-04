@@ -29,12 +29,15 @@
         </view>
       </view>
       <view class='body-view-footer'>
-        <text>赞👍</text>
-        <text>255</text>
+        <!-- <text>赞👍</text>
+        <text>255</text> -->
       </view>
     </view>
   </block>
   <!-- aa -->
+  <cover-view class="flex-item demo-text-2" bindtap="onTop">
+    <cover-image mode="scaleToFill" src="https://stat.yhugo.cn/top.png"></cover-image>
+  </cover-view>
 
 
 </view>
