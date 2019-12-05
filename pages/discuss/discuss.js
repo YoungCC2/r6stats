@@ -14,7 +14,9 @@ Page({
     canIUse: wx.canIUse('button.open-type.getUserInfo'),
     comment: "",
     isComment: false,
-    type: "bt"
+    type: "bt",
+    pageCount: 1,
+    totalPage: 0,
   },
 
   /**
@@ -76,12 +78,13 @@ Page({
     const _that = this;
     const { type } = this.data;
     wx.request({
-      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
+      // url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
+      url: `https://www.yhugo.cn/koa/app/getImgList?page=1&size=10&type=${type}`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200) {
           _that.setData({
-            sug: res.data,
+            sug: res.data["data"]["list"],
             hasUserInfo: true
           });
         }
@@ -131,13 +134,15 @@ Page({
     });
     const { type } = this.data;
     wx.request({
-      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
+      // url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
+      url: `https://www.yhugo.cn/koa/app/getImgList?page=1&size=10&type=${type}`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200) {
           _that.setData({
-            sug: res.data,
-            hasUserInfo: true
+            sug: res.data["data"]["list"],
+            hasUserInfo: true,
+            totalPage: Math.ceil(res.data["data"]["total"] / 10)
           });
         }
         wx.hideLoading();
@@ -184,28 +189,28 @@ Page({
     const types = e.target.dataset.type;
     const { type } = this.data;
     if (types == type) {
-      console.log("==")
       return;
     }
-    console.log("xx")
     this.setData({
       type: types
     })
 
-    console.log(types);
     wx.showLoading({
       title: "加载中...",
       mask: true
     });
     const _that = this;
     wx.request({
-      url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${types}`,
+      // url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${types}`,
+      url: `https://www.yhugo.cn/koa/app/getImgList?page=1&size=10&type=${types}`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200) {
           _that.setData({
-            sug: res.data,
-            hasUserInfo: true
+            sug: res.data["data"]["list"],
+            hasUserInfo: true,
+            pageCount: 1,
+            totalPage: Math.ceil(res.data["data"]["total"] / 10)
           });
         }
       },
@@ -222,7 +227,52 @@ Page({
   },
   //
   onReachBottom: function(){
-    
+
+    let { pageCount, sug, type, totalPage } = this.data;
+    if (totalPage == pageCount) {
+      return;
+    }
+    pageCount++;
+
+    const _that = this;
+    wx.showLoading({
+      title: "加载中...",
+      mask: true
+    });
+    wx.request({
+      // url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
+      url: `https://www.yhugo.cn/koa/app/getImgList?page=${pageCount}&size=10&type=${type}`,
+      method: "GET",
+      success: function (res) {
+        if (res.statusCode == 200) {
+          _that.setData({
+            sug: [
+              ...sug,
+              ...res.data["data"]["list"]
+            ],
+            hasUserInfo: true,
+            totalPage: Math.ceil(res.data["data"]["total"] / 10),
+            pageCount: pageCount
+          });
+        }
+        wx.hideLoading();
+      },
+      fail: function () {
+        wx.hideLoading();
+      }
+    })
+
+
+  },
+
+  //回到顶部
+  onTop: function (e) {
+    wx.pageScrollTo({
+      scrollTop: 0,
+      success: function () {
+
+      }
+    })
   }
 
 

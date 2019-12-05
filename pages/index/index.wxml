@@ -19,11 +19,11 @@
         {{item.content}}
       </view>
       <view class='body-view-sign'>
-        <view animation="{{item.animation}}" bindtap="onAgree" class='sign_btn' data-item='{{item.uid}}'>
+        <view animation="{{item.animation}}" bindtap="onAgree" class='sign_btn' data-item='{{item}}'>
           <view class='agree_btn'>喜闻乐见😂</view>
           <view>{{item["agreeCount"]}}</view>
         </view>
-        <view bindtap="onDes" class='sign_btn' data-item='{{item.uid}}'>
+        <view bindtap="onDes" class='sign_btn' data-item='{{item}}'>
           <view class='deserved_btn'>该！🙄</view>
           <view>{{item["deserved"]}}</view>
         </view>

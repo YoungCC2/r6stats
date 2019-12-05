@@ -20,35 +20,35 @@ Page({
   },
   onPullDownRefresh: function(){
     //开始下拉刷新
-    // const _this = this;
-    // wx.request({
-    //   // url: `https://www.yhugo.cn/yhs/fml/postlist`,
-    //   url: `http://127.0.0.1:3001/app/getFmlList?page=1&size=10`,
-    //   method: "GET",
-    //   success: function (res) {
-    //     // console.log(res);
-    //     // 为每个元素设置animation
-    //     res.data["data"]["list"].map((item, index) => {
-    //       item["animation"] = wx.createAnimation({
-    //         duration: 1000,
-    //         timingFunction: "linear",
-    //         delay: 0,
-    //         transformOrigin: '50% 50% 0',
-    //         success: function (res) {
-    //           console.log(res);
-    //         }
-    //       })
-    //     });
-    //     // 
-    //     _this.setData({
-    //       postList: res.data["data"]["list"]
-    //     });
-    //   },
-    //   complete: function(){
-    //     //关闭下拉刷新
-    //     wx.stopPullDownRefresh();
-    //   }
-    // });
+    const _this = this;
+    wx.request({
+      // url: `https://www.yhugo.cn/yhs/fml/postlist`,
+      url: `https://www.yhugo.cn/koa/app/getFmlList?page=1&size=10`,
+      method: "GET",
+      success: function (res) {
+        // console.log(res);
+        // 为每个元素设置animation
+        res.data["data"]["list"].map((item, index) => {
+          item["animation"] = wx.createAnimation({
+            duration: 1000,
+            timingFunction: "linear",
+            delay: 0,
+            transformOrigin: '50% 50% 0',
+            success: function (res) {
+              console.log(res);
+            }
+          })
+        });
+        // 
+        _this.setData({
+          postList: res.data["data"]["list"]
+        });
+      },
+      complete: function(){
+        //关闭下拉刷新
+        wx.stopPullDownRefresh();
+      }
+    });
     // wx.startPullDownRefresh()
   },
   onLoad: function () {
@@ -82,7 +82,7 @@ Page({
     const { bottomCount } = this.data;
     wx.request({
       // url: `https://www.yhugo.cn/yhs/fml/postlist`,
-      url: `http://127.0.0.1:3001/app/getFmlList?page=${bottomCount}&size=10`,
+      url: `https://www.yhugo.cn/koa/app/getFmlList?page=${bottomCount}&size=10`,
       method: "GET",
       success: function (res) {
         // console.log(res);
@@ -102,7 +102,7 @@ Page({
         _this.setData({
           postList: res.data["data"]["list"],
           bottomCount: 1,
-          totalPage: res.data["data"]["total"]/10
+          totalPage: Math.ceil(res.data["data"]["total"] / 10)
         })
       }
     });
@@ -138,7 +138,7 @@ Page({
     let reg = 0;
     reg += 360;
     postList.map((item,index)=>{
-      if (item["uid"] == data["item"]){
+      if (item["uid"] == data["item"]["uid"]){
         item["agreeCount"] += 1;
         item["animation"].rotateX(reg).step();
       }
@@ -148,11 +148,12 @@ Page({
       postList 
     })
     wx.request({
-      url: "https://www.yhugo.cn/yhs/fml/signposts",
+      url: "https://www.yhugo.cn/koa/app/signFml",
       method: "POST",
       data: {
-        "type": "agree",
-        "uid": data["item"]
+        "type": "agreeCount",
+        "uid": data["item"]["uid"],
+        "agreeCount": data["item"]["agreeCount"]
       },
       header: {
         "content-type": "application/json"
@@ -165,29 +166,31 @@ Page({
   //
   onDes: function(e){
     const data = e.currentTarget.dataset;
-    console.log(data)
     const { postList } = this.data;
     postList.map((item, index) => {
-      if (item["uid"] == data["item"]) {
+      if (item["uid"] == data["item"]["uid"]) {
         item["deserved"] += 1;
       }
     })
+
+    console.log(postList)
 
     this.setData({
       postList
     })
     wx.request({
-      url: "https://www.yhugo.cn/yhs/fml/signposts",
+      url: "https://www.yhugo.cn/koa/app/signFml",
       method: "POST",
       data: {
         "type": "deserved",
-        "uid": data["item"]
+        "uid": data["item"]["uid"],
+        "deserved": data["item"]["deserved"]
       },
       header: {
         "content-type": "application/json"
       },
       success: function (res) {
-        console.log(res);
+        // console.log(res);
       }
     })
   },
@@ -201,7 +204,7 @@ Page({
     const _this = this;
     wx.request({
       // url: `https://www.yhugo.cn/yhs/fml/postlist`,
-      url: `http://127.0.0.1:3001/app/getFmlList?page=${bottomCount}&size=10`,
+      url: `https://www.yhugo.cn/koa/app/getFmlList?page=${bottomCount}&size=10`,
       method: "GET",
       success: function (res) {
         console.log(res);

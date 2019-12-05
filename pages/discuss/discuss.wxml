@@ -19,6 +19,9 @@
         </block>
     </view>
 
+    <cover-view class="flex-item demo-text-2" bindtap="onTop">
+      <cover-image mode="scaleToFill" src="https://stat.yhugo.cn/top.png"></cover-image>
+    </cover-view>
 </view>
 
 <!-- <view wx:if="{{hasUserInfo}}" class='cover-ul'>
