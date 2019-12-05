@@ -18,6 +18,14 @@ Page({
       url: '../logs/logs'
     })
   },
+
+  /**
+ * 用户点击右上角分享
+ */
+  onShareAppMessage: function () {
+
+  },
+  
   onPullDownRefresh: function(){
     //开始下拉刷新
     const _this = this;
