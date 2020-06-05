@@ -4,6 +4,7 @@
     <text decode="{{true}}" style=''>
       &ensp;&ensp;💬发煤了，意为Fxxk My Life.的缩写简称.表达 "这X蛋的人生"
     </text>
+    <button bindtap="testScan">XXX</button>
     <!-- <text decode="{{true}}">
       &ensp;&ensp;煤区的段子大多转自网络段子、各类社区论坛，目前大多数翻译自 国外的社区 <text style='color:#000000'>https://www.fmylife.com/</text>.对自己英文水平自信的同学可以自行访问，无需翻墙
     </text> -->

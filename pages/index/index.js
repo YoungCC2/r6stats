@@ -248,5 +248,13 @@ Page({
 
       }
     })
+  },
+  // 测试扫码
+  testScan: ()=>{
+    wx.scanCode({
+      complete: (res) => {
+        console.log(res)
+      },
+    })
   }
 })
