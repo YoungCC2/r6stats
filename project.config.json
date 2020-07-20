@@ -16,7 +16,7 @@
 		}
 	},
 	"compileType": "miniprogram",
-	"libVersion": "1.9.91",
+	"libVersion": "2.12.0",
 	"appid": "wx8ce6563ecc47c9a5",
 	"projectname": "r6Stats",
 	"isGameTourist": false,
