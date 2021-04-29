@@ -31,7 +31,7 @@ Page({
     const _this = this;
     wx.request({
       // url: `https://www.yhugo.cn/yhs/fml/postlist`,
-      url: `https://www.yhugo.cn/koa/app/getFmlList?page=1&size=10`,
+      url: `https://www.yhugo.cn/api/koa/app/getFmlList?page=1&size=10`,
       method: "GET",
       success: function (res) {
         // console.log(res);
@@ -90,7 +90,7 @@ Page({
     const { bottomCount } = this.data;
     wx.request({
       // url: `https://www.yhugo.cn/yhs/fml/postlist`,
-      url: `https://www.yhugo.cn/koa/app/getFmlList?page=${bottomCount}&size=10`,
+      url: `https://www.yhugo.cn/api/koa/app/getFmlList?page=${bottomCount}&size=10`,
       method: "GET",
       success: function (res) {
         // console.log(res);
@@ -156,7 +156,7 @@ Page({
       postList 
     })
     wx.request({
-      url: "https://www.yhugo.cn/koa/app/signFml",
+      url: "https://www.yhugo.cn/api/koa/app/signFml",
       method: "POST",
       data: {
         "type": "agreeCount",
@@ -187,7 +187,7 @@ Page({
       postList
     })
     wx.request({
-      url: "https://www.yhugo.cn/koa/app/signFml",
+      url: "https://www.yhugo.cn/api/koa/app/signFml",
       method: "POST",
       data: {
         "type": "deserved",
@@ -212,7 +212,7 @@ Page({
     const _this = this;
     wx.request({
       // url: `https://www.yhugo.cn/yhs/fml/postlist`,
-      url: `https://www.yhugo.cn/koa/app/getFmlList?page=${bottomCount}&size=10`,
+      url: `https://www.yhugo.cn/api/koa/app/getFmlList?page=${bottomCount}&size=10`,
       method: "GET",
       success: function (res) {
         console.log(res);

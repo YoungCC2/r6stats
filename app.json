@@ -1,11 +1,9 @@
 {
   "pages": [
-    "pages/c5/c5",
     "pages/index/index",
     "pages/discuss/discuss",
     "pages/media/media",
-    "pages/top/top"
-  ],
+    "pages/top/top"  ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#1ba784",

@@ -1,9 +1,0 @@
-{
-  "usingComponents": {
-    "l-icon": "../../dist/icon/index",
-    "l-tabs": "../../dist/tabs/index",
-    "l-tabpanel": "../../dist/tabpanel/index",
-    "l-grid": "../../dist/grid/index",
-    "l-grid-item": "../../dist/grid-item/index"
-  }
-}

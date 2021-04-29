@@ -79,7 +79,7 @@ Page({
     const { type } = this.data;
     wx.request({
       // url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
-      url: `https://www.yhugo.cn/koa/app/getImgList?page=1&size=10&type=${type}`,
+      url: `https://www.yhugo.cn/api/koa/app/getImgList?page=1&size=10&type=${type}`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200) {
@@ -135,7 +135,7 @@ Page({
     const { type } = this.data;
     wx.request({
       // url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
-      url: `https://www.yhugo.cn/koa/app/getImgList?page=1&size=10&type=${type}`,
+      url: `https://www.yhugo.cn/api/koa/app/getImgList?page=1&size=10&type=${type}`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200) {
@@ -202,7 +202,7 @@ Page({
     const _that = this;
     wx.request({
       // url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${types}`,
-      url: `https://www.yhugo.cn/koa/app/getImgList?page=1&size=10&type=${types}`,
+      url: `https://www.yhugo.cn/api/koa/app/getImgList?page=1&size=10&type=${types}`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200) {
@@ -241,7 +241,7 @@ Page({
     });
     wx.request({
       // url: `https://www.yhugo.cn/yhs/fml/getfmlimg?status=1&type=${type}`,
-      url: `https://www.yhugo.cn/koa/app/getImgList?page=${pageCount}&size=10&type=${type}`,
+      url: `https://www.yhugo.cn/api/koa/app/getImgList?page=${pageCount}&size=10&type=${type}`,
       method: "GET",
       success: function (res) {
         if (res.statusCode == 200) {
