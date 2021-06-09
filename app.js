@@ -5,11 +5,17 @@ App({
     var logs = wx.getStorageSync('logs') || []
     logs.unshift(Date.now())
     wx.setStorageSync('logs', logs)
+    wx.login({
+      success: res => {
+        console.log(res)
+      }
+    })
     if (!wx.getStorageSync('openid')){
       // 登录
       wx.login({
         success: res => {
           console.log(res)
+
           wx.request({
             url: 'https://www.yhugo.cn/yhs/r6db/getOpenId',
             method: "POST",

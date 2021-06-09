@@ -10,7 +10,7 @@
     </text> -->
   </view>
   <!-- xx -->
-  <block wx:for="{{postList}}" wx:key="{{index}}" wx:for-item="item">
+  <block wx:for="{{postList}}" wx:key="index" wx:for-item="item">
     <view class='body-view'>
       <view class='body-view-header'>
         <text class='time-author'>By {{item.author}}  - {{item.createtime}}</text>
