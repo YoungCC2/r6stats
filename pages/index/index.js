@@ -120,9 +120,15 @@ Page({
         console.log(res);
       }
     })
+
+
   },
   onReady: function () {
+  
+  },
 
+  onShow: function() {
+    
   },
   
   rotate: function (){

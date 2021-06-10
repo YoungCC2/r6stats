@@ -188,6 +188,17 @@ Page({
   typeHandle: function (e) {
     const types = e.target.dataset.type;
     const { type } = this.data;
+
+    wx.requestSubscribeMessage({
+      tmplIds: ['ux04SdZ12W-RMuB8frpfiKYuntf-jzfcqYvTOZ-iRQ8'],
+      success: function(res){
+        console.log("res",res)
+      },
+      fail: function(err){
+        console.log("err",err)
+      }
+    })
+
     if (types == type) {
       return;
     }
