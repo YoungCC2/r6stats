@@ -1,0 +1,24 @@
+@use "tailwindcss/base";
+@use "tailwindcss/components";
+@use "tailwindcss/utilities";
+@import "./assets/scss/common.scss";
+@import "./assets/scss/content.scss";
+@import "./assets/scss/theme.scss";
+
+page {
+  font-size: 28rpx;
+  font-family: -apple-system-font, Helvetica Neue, Helvetica, sans-serif;
+  height: 100%;
+  background-color: #1ba784;
+}
+
+.back-top-btn {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 14rpx;
+  background-color: #207f4c;
+  position: fixed;
+  bottom: 120rpx;
+  right: 30rpx;
+  z-index: 100;
+}

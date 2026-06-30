@@ -1,0 +1,27 @@
+<view class="discuss-page px-[30rpx] pb-[100rpx]">
+  <t-tabs value="{{imgType}}" bind:change="handleTabChange" class="mb-[12rpx]">
+    <t-tab-panel label="煤壁纸" value="bt" />
+    <t-tab-panel label="煤沙雕" value="sd" />
+  </t-tabs>
+
+  <block wx:for="{{imgList}}" wx:key="link" wx:for-item="item">
+    <view
+      class="img-card mb-[54rpx] overflow-hidden shadow-sm"
+      bindtap="handlePreview"
+      data-src="{{staticBase}}/{{item.link}}"
+    >
+      <image
+        mode="widthFix"
+        class="block w-full"
+        src="{{staticBase}}/{{item.link}}"
+        lazy-load
+      />
+    </view>
+  </block>
+
+  <view wx:if="{{imgList.length === 0}}" class="py-[80rpx] text-center text-[26rpx] text-white/80">
+    暂无图片
+  </view>
+
+  <back-to-top />
+</view>

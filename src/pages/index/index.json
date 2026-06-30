@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "煤区",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#1ba784",
+  "usingComponents": {
+    "back-to-top": "/components/back-to-top/index"
+  }
+}

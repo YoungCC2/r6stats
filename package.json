@@ -1,0 +1,33 @@
+{
+  "name": "r6stats",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "煤区 FML 段子社区小程序",
+  "scripts": {
+    "dev": "weapp-vite dev",
+    "dev:open": "weapp-vite dev -o",
+    "build": "weapp-vite build",
+    "open": "weapp-vite open",
+    "g": "weapp-vite generate",
+    "postinstall": "weapp-tw patch"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "^1.12.3"
+  },
+  "devDependencies": {
+    "@egoist/tailwindcss-icons": "^1.9.0",
+    "@iconify-json/mdi": "^1.2.3",
+    "@types/node": "^24.6.1",
+    "autoprefixer": "^10.4.21",
+    "miniprogram-api-typings": "^4.1.0",
+    "postcss": "^8.5.6",
+    "sass": "^1.93.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7",
+    "weapp-tailwindcss": "^4.3.2",
+    "weapp-vite": "5.3.0"
+  },
+  "packageManager": "pnpm@10.22.0"
+}

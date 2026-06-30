@@ -1,0 +1,18 @@
+.btn {
+  user-select: none;
+  transition: transform 0.2s ease-in-out;
+
+  &-hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+}
+
+.fml-card {
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  box-shadow: 0 2px 3px rgba(10, 10, 10, 0.1), 0 0 0 1px rgba(10, 10, 10, 0.1);
+  color: #4a4a4a;
+  padding: 8rpx 0;
+  margin-bottom: 54rpx;
+}
