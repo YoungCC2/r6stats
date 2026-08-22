@@ -4,16 +4,18 @@
     "pages/discuss/index"
   ],
   "window": {
-    "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#1ba784",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#080b0f",
     "navigationBarTitleText": "煤区",
-    "navigationBarTextStyle": "white"
+    "navigationBarTextStyle": "white",
+    "navigationStyle": "custom"
   },
   "tabBar": {
-    "color": "#666666",
-    "selectedColor": "#10151D",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "white",
+    "custom": true,
+    "color": "#7b8491",
+    "selectedColor": "#f6e652",
+    "backgroundColor": "#0d1219",
+    "borderStyle": "black",
     "list": [
       {
         "pagePath": "pages/index/index",

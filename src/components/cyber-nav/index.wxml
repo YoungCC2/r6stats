@@ -1,0 +1,13 @@
+<view class="cyber-nav" style="padding-top: {{statusBarHeight}}px">
+  <view class="cyber-nav__line">
+    <view>
+      <view class="cyber-nav__kicker">{{kicker}}</view>
+      <view class="cyber-nav__title">{{title}}</view>
+    </view>
+    <view class="cyber-nav__status">
+      <view class="cyber-nav__dot" />
+      ONLINE
+    </view>
+  </view>
+  <view class="cyber-nav__scan" />
+</view>

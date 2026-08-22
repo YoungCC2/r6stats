@@ -12,7 +12,6 @@ interface RequestParams {
     | "TRACE"
     | "CONNECT";
   data?: Record<string, unknown>;
-  silent?: boolean;
 }
 
 interface IAppOption {

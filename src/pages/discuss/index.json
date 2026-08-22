@@ -1,9 +1,9 @@
 {
-  "navigationBarTitleText": "煤图",
   "backgroundTextStyle": "dark",
-  "backgroundColor": "#1ba784",
+  "backgroundColor": "#080b0f",
   "enablePullDownRefresh": true,
   "usingComponents": {
-    "back-to-top": "/components/back-to-top/index"
+    "back-to-top": "/components/back-to-top/index",
+    "cyber-nav": "/components/cyber-nav/index"
   }
 }

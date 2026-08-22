@@ -1,27 +1,56 @@
-<view class="discuss-page px-[30rpx] pb-[100rpx]">
-  <t-tabs value="{{imgType}}" bind:change="handleTabChange" class="mb-[12rpx]">
-    <t-tab-panel label="煤壁纸" value="bt" />
-    <t-tab-panel label="煤沙雕" value="sd" />
-  </t-tabs>
+<cyber-nav title="煤图" kicker="COAL ZONE // VISUAL ARCHIVE" />
 
-  <block wx:for="{{imgList}}" wx:key="link" wx:for-item="item">
-    <view
-      class="img-card mb-[54rpx] overflow-hidden shadow-sm"
-      bindtap="handlePreview"
-      data-src="{{staticBase}}/{{item.link}}"
-    >
-      <image
-        mode="widthFix"
-        class="block w-full"
-        src="{{staticBase}}/{{item.link}}"
-        lazy-load
-      />
+<view class="gallery-page">
+  <view class="gallery-switch">
+    <view class="gallery-switch__item {{imgType === 'bt' ? 'gallery-switch__item--active' : ''}}" data-type="bt" bindtap="changeType">
+      <text class="gallery-switch__code">BT_01</text>
+      <text class="gallery-switch__label">煤壁纸</text>
     </view>
-  </block>
-
-  <view wx:if="{{imgList.length === 0}}" class="py-[80rpx] text-center text-[26rpx] text-white/80">
-    暂无图片
+    <view class="gallery-switch__item {{imgType === 'sd' ? 'gallery-switch__item--active' : ''}}" data-type="sd" bindtap="changeType">
+      <text class="gallery-switch__code">SD_02</text>
+      <text class="gallery-switch__label">煤沙雕</text>
+    </view>
   </view>
 
-  <back-to-top />
+  <view wx:if="{{state === 'loading'}}" class="gallery-grid">
+    <view class="gallery-column">
+      <view wx:for="{{[1,2,3]}}" wx:key="*this" class="image-skeleton image-skeleton--{{index % 2}}" />
+    </view>
+    <view class="gallery-column gallery-column--offset">
+      <view wx:for="{{[1,2,3]}}" wx:key="*this" class="image-skeleton image-skeleton--{{(index + 1) % 2}}" />
+    </view>
+  </view>
+
+  <view wx:elif="{{state === 'error'}}" class="gallery-state">
+    <view class="gallery-state__code">IMAGE_STREAM_OFFLINE</view>
+    <view class="gallery-state__title">视觉档案暂时不可用</view>
+    <button class="cyber-button" bindtap="retry">重新连接</button>
+  </view>
+
+  <view wx:elif="{{imgList.length === 0}}" class="gallery-state">
+    <view class="gallery-state__code">ARCHIVE_EMPTY</view>
+    <view class="gallery-state__title">该频道暂无图像</view>
+  </view>
+
+  <view wx:else class="gallery-grid">
+    <view class="gallery-column">
+      <view wx:for="{{leftImages}}" wx:key="link" class="image-card" data-src="{{item.src}}" bindtap="handlePreview">
+        <image wx:if="{{!errorImages[item.link]}}" class="image-card__image" mode="widthFix" src="{{item.src}}" lazy-load data-link="{{item.link}}" binderror="handleImageError" />
+        <view wx:else class="image-card__error">SIGNAL LOST</view>
+        <view class="image-card__tag">ARCHIVE // {{index + 1}}</view>
+      </view>
+    </view>
+    <view class="gallery-column gallery-column--offset">
+      <view wx:for="{{rightImages}}" wx:key="link" class="image-card" data-src="{{item.src}}" bindtap="handlePreview">
+        <image wx:if="{{!errorImages[item.link]}}" class="image-card__image" mode="widthFix" src="{{item.src}}" lazy-load data-link="{{item.link}}" binderror="handleImageError" />
+        <view wx:else class="image-card__error">SIGNAL LOST</view>
+        <view class="image-card__tag">ARCHIVE // {{index + 1}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loadingMore}}" class="gallery-footer">FETCHING IMAGE PACKET...</view>
+  <view wx:elif="{{state === 'ready' && imgList.length > 0 && page >= totalPage}}" class="gallery-footer">— ARCHIVE COMPLETE —</view>
 </view>
+
+<back-to-top wx:if="{{imgList.length > 6}}" />

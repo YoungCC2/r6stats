@@ -1,45 +1,59 @@
-<view class="px-[30rpx] pb-[64rpx]">
-  <view class="tips mb-[30rpx] rounded-[12rpx] bg-white px-[8rpx] pb-[16rpx] shadow-sm">
-    <text class="text-[26rpx] text-primary-dark" decode="{{true}}">
-      &ensp;&ensp;💬发煤了，意为Fxxk My Life.的缩写简称.表达 "这X蛋的人生"
-    </text>
+<cyber-nav title="煤区" kicker="COAL ZONE // FML FEED" />
+
+<view class="feed-page">
+  <view class="mission-brief">
+    <view class="mission-brief__index">01</view>
+    <view class="mission-brief__copy">
+      <view class="mission-brief__label">SYSTEM BRIEF</view>
+      <view class="mission-brief__text">“发煤了”源自 FML，用一句话记录那些荒诞又真实的人生瞬间。</view>
+    </view>
   </view>
 
-  <block wx:for="{{postList}}" wx:key="uid" wx:for-item="item">
+  <view wx:if="{{state === 'loading'}}" class="skeleton-list">
+    <view wx:for="{{[1,2,3]}}" wx:key="*this" class="skeleton-card">
+      <view class="skeleton-line skeleton-line--short" />
+      <view class="skeleton-line" />
+      <view class="skeleton-line skeleton-line--mid" />
+    </view>
+  </view>
+
+  <view wx:elif="{{state === 'error'}}" class="system-state">
+    <view class="system-state__code">ERR_CONNECTION</view>
+    <view class="system-state__title">数据链路暂时中断</view>
+    <view class="system-state__hint">检查网络后重新建立连接</view>
+    <button class="cyber-button" bindtap="retry">重新连接</button>
+  </view>
+
+  <view wx:elif="{{postList.length === 0}}" class="system-state">
+    <view class="system-state__code">NO_SIGNAL</view>
+    <view class="system-state__title">当前没有新的煤讯</view>
+  </view>
+
+  <block wx:else wx:for="{{postList}}" wx:key="uid" wx:for-item="item" wx:for-index="index">
     <view class="fml-card">
-      <view class="border-b border-[#4a4a4a] px-[16rpx] py-[8rpx] text-[24rpx] text-[#999]">
-        By {{item.author}} - {{item.createtime}}
+      <view class="card-meta">
+        <text class="card-meta__sequence">#{{index + 1}}</text>
+        <text class="card-meta__author">BY {{item.author || 'ANONYMOUS'}}</text>
+        <text class="card-meta__time">{{item.createtime}}</text>
       </view>
-      <view class="px-[16rpx] py-[24rpx]">{{item.content}}</view>
-      <view class="flex flex-row justify-between px-[40rpx] pb-[8rpx]">
-        <view
-          animation="{{item.animation}}"
-          bindtap="handleAgree"
-          class="sign-btn flex w-[300rpx] flex-row overflow-hidden rounded-[6rpx] shadow-sm"
-          data-item="{{item}}"
-        >
-          <view class="flex-[2] bg-primary-dark py-[12rpx] text-center text-[24rpx] text-white">
-            喜闻乐见😂
-          </view>
-          <view class="flex-1 bg-[#eee] py-[12rpx] text-center text-[24rpx] text-[#333]">
-            {{item.agreeCount}}
-          </view>
-        </view>
-        <view
-          bindtap="handleDeserve"
-          class="sign-btn flex w-[200rpx] flex-row overflow-hidden rounded-[6rpx] shadow-sm"
-          data-item="{{item}}"
-        >
-          <view class="flex-[2] bg-[#68b88e] py-[12rpx] text-center text-[24rpx] text-white">
-            该！🙄
-          </view>
-          <view class="flex-1 bg-[#eee] py-[12rpx] text-center text-[24rpx] text-[#333]">
-            {{item.deserved}}
-          </view>
-        </view>
+      <view class="card-content">{{item.content}}</view>
+      <view class="reaction-grid">
+        <button class="reaction reaction--cyan {{pendingVotes[item.uid] ? 'reaction--pending' : ''}}" data-uid="{{item.uid}}" bindtap="handleAgree" aria-label="喜闻乐见 {{item.agreeCount}}">
+          <text class="reaction__label">喜闻乐见</text>
+          <text class="reaction__code">LOL</text>
+          <text class="reaction__count">{{item.agreeCount}}</text>
+        </button>
+        <button class="reaction reaction--yellow {{pendingVotes[item.uid] ? 'reaction--pending' : ''}}" data-uid="{{item.uid}}" bindtap="handleDeserve" aria-label="该 {{item.deserved}}">
+          <text class="reaction__label">该！</text>
+          <text class="reaction__code">DESERVED</text>
+          <text class="reaction__count">{{item.deserved}}</text>
+        </button>
       </view>
     </view>
   </block>
 
-  <back-to-top />
+  <view wx:if="{{loadingMore}}" class="feed-footer">LOADING NEXT PACKET...</view>
+  <view wx:elif="{{state === 'ready' && postList.length > 0 && page >= totalPage}}" class="feed-footer">— END OF TRANSMISSION —</view>
 </view>
+
+<back-to-top wx:if="{{postList.length > 3}}" />

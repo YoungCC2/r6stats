@@ -1,8 +1,21 @@
-.discuss-page {
-  min-height: 100vh;
-}
-
-.img-card {
-  border-radius: 12rpx;
-  background: #fff;
-}
+.gallery-page { min-height: 100vh; padding: 26rpx 22rpx calc(150rpx + env(safe-area-inset-bottom)); background: radial-gradient(circle at 88% 0, rgba(255, 79, 154, 0.1), transparent 34%), var(--coal-bg); }
+.gallery-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx; margin-bottom: 28rpx; }
+.gallery-switch__item { display: flex; align-items: center; justify-content: space-between; min-height: 82rpx; padding: 0 22rpx; color: var(--coal-muted); border: 1rpx solid var(--coal-line); background: var(--coal-panel); clip-path: polygon(0 0, calc(100% - 18rpx) 0, 100% 18rpx, 100% 100%, 12rpx 100%, 0 calc(100% - 12rpx)); }
+.gallery-switch__item--active { color: #080b0f; border-color: var(--coal-yellow); background: var(--coal-yellow); }
+.gallery-switch__code { font: 18rpx/1 monospace; letter-spacing: 2rpx; opacity: 0.7; }
+.gallery-switch__label { font-size: 26rpx; font-weight: 900; }
+.gallery-grid { display: flex; align-items: flex-start; gap: 14rpx; }
+.gallery-column { display: flex; flex: 1; flex-direction: column; gap: 14rpx; min-width: 0; }
+.gallery-column--offset { padding-top: 34rpx; }
+.image-card { position: relative; overflow: hidden; min-height: 180rpx; border: 1rpx solid var(--coal-line); background: var(--coal-panel); clip-path: polygon(0 0, calc(100% - 16rpx) 0, 100% 16rpx, 100% 100%, 0 100%); }
+.image-card__image { display: block; width: 100%; height: auto; }
+.image-card__tag { position: absolute; right: 0; bottom: 0; padding: 7rpx 12rpx; color: #080b0f; background: rgba(246, 230, 82, 0.9); font: 14rpx/1 monospace; }
+.image-card__error { display: flex; align-items: center; justify-content: center; height: 260rpx; color: var(--coal-magenta); font: 17rpx/1 monospace; letter-spacing: 3rpx; }
+.image-skeleton { height: 320rpx; border: 1rpx solid var(--coal-line); background: linear-gradient(110deg, #10161e 20%, #202b36 40%, #10161e 60%); background-size: 220% 100%; animation: imagePulse 1.4s infinite; }
+.image-skeleton--1 { height: 430rpx; }
+@keyframes imagePulse { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.gallery-state { padding: 150rpx 30rpx; text-align: center; }
+.gallery-state__code { margin-bottom: 18rpx; color: var(--coal-magenta); font: 700 18rpx/1 monospace; letter-spacing: 3rpx; }
+.gallery-state__title { margin-bottom: 34rpx; font-size: 30rpx; font-weight: 800; }
+.cyber-button { width: 260rpx; color: #080b0f !important; border-radius: 0; background: var(--coal-yellow) !important; font-size: 24rpx; font-weight: 800; }
+.gallery-footer { padding: 42rpx 0 20rpx; color: #667381; text-align: center; font: 18rpx/1 monospace; letter-spacing: 3rpx; }

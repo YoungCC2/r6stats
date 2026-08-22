@@ -10,13 +10,35 @@ export interface FmlItem {
 
 export interface ImgItem {
   link: string;
+  sid?: number;
+  type?: ImgType;
+  status?: number;
+  createtime?: string;
 }
 
-export interface PaginatedData<T> {
-  data: {
+export interface ApiResponse<T> {
+  success: boolean;
+  code: string;
+  message: string;
+  data: T;
+}
+
+export interface PaginatedData<T>
+  extends ApiResponse<{
     list: T[];
     total: number;
-  };
+    page: number;
+    size: number;
+  }> {}
+
+export interface ReactionCounts {
+  uid: string;
+  agreeCount: number;
+  deserved: number;
+}
+
+export interface ImageViewItem extends ImgItem {
+  src: string;
 }
 
 export type ImgType = "bt" | "sd";

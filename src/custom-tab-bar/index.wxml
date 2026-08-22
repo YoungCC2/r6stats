@@ -1,0 +1,9 @@
+<view class="tab-shell">
+  <view wx:for="{{tabs}}" wx:key="path" class="tab-item {{current === item.path ? 'tab-item--active' : ''}}" data-path="{{item.path}}" bindtap="switchTab">
+    <view class="tab-item__icon">{{item.icon}}</view>
+    <view class="tab-item__copy">
+      <text class="tab-item__label">{{item.label}}</text>
+      <text class="tab-item__code">{{item.code}}</text>
+    </view>
+  </view>
+</view>

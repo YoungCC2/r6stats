@@ -1,15 +1,17 @@
 import { fetchFmlList, signFml } from "@/utils/api";
-import {
-  calcTotalPage,
-  type FmlItem,
-  withAnimations,
-} from "@/types/fml";
+import { mergeUnique, totalPages } from "@/utils/paging";
+import { PAGE_SIZE, type FmlItem, withAnimations } from "@/types/fml";
+
+type ReactionType = "agreeCount" | "deserved";
 
 Page({
   data: {
     postList: [] as FmlItem[],
     page: 1,
     totalPage: 0,
+    state: "loading" as "loading" | "ready" | "error",
+    loadingMore: false,
+    pendingVotes: {} as Record<string, boolean>,
   },
 
   async onLoad() {
@@ -22,61 +24,86 @@ Page({
   },
 
   async onReachBottom() {
-    const { page, totalPage } = this.data;
-    if (page >= totalPage) return;
+    const { page, totalPage, loadingMore } = this.data;
+    if (loadingMore || page >= totalPage) return;
     await this.loadList(page + 1, true);
   },
 
   async loadList(page: number, append: boolean) {
+    if (!append && this.data.postList.length === 0) {
+      this.setData({ state: "loading" });
+    }
+    if (append) this.setData({ loadingMore: true });
+
     try {
-      const res = await fetchFmlList(page);
-      const list = withAnimations(res.data.list);
+      const response = await fetchFmlList(page);
+      const incoming = withAnimations(response.data.list);
+      const postList = append
+        ? mergeUnique(this.data.postList, incoming, (item) => item.uid)
+        : incoming;
       this.setData({
-        postList: append ? [...this.data.postList, ...list] : list,
+        postList,
         page,
-        totalPage: calcTotalPage(res.data.total),
+        totalPage: totalPages(response.data.total, response.data.size || PAGE_SIZE),
+        state: "ready",
       });
     } catch {
-      // http 层已 toast
+      if (this.data.postList.length === 0) this.setData({ state: "error" });
+      wx.showToast({ title: "数据链路中断", icon: "none" });
+    } finally {
+      this.setData({ loadingMore: false });
     }
   },
 
-  handleAgree(e: WechatMiniprogram.TouchEvent) {
-    const item = e.currentTarget.dataset.item as FmlItem;
-    const postList = this.data.postList.map((post) => {
-      if (post.uid !== item.uid) return post;
-      const animation = wx.createAnimation({ duration: 1000 });
-      animation.rotateX(360).step();
-      return {
-        ...post,
-        agreeCount: post.agreeCount + 1,
-        animation: animation.export(),
-      };
-    });
-    this.setData({ postList });
-    signFml({
-      type: "agreeCount",
-      uid: item.uid,
-      agreeCount: item.agreeCount + 1,
-    });
+  retry() {
+    this.loadList(1, false);
   },
 
-  handleDeserve(e: WechatMiniprogram.TouchEvent) {
-    const item = e.currentTarget.dataset.item as FmlItem;
-    const postList = this.data.postList.map((post) =>
-      post.uid === item.uid
-        ? { ...post, deserved: post.deserved + 1 }
-        : post
+  handleAgree(event: WechatMiniprogram.TouchEvent) {
+    this.handleReaction(event.currentTarget.dataset.uid as string, "agreeCount");
+  },
+
+  handleDeserve(event: WechatMiniprogram.TouchEvent) {
+    this.handleReaction(event.currentTarget.dataset.uid as string, "deserved");
+  },
+
+  async handleReaction(uid: string, type: ReactionType) {
+    if (!uid || this.data.pendingVotes[uid]) return;
+    const original = this.data.postList.find((item) => item.uid === uid);
+    if (!original) return;
+
+    const pendingVotes = { ...this.data.pendingVotes, [uid]: true };
+    const postList = this.data.postList.map((item) =>
+      item.uid === uid ? { ...item, [type]: item[type] + 1 } : item,
     );
-    this.setData({ postList });
-    signFml({
-      type: "deserved",
-      uid: item.uid,
-      deserved: item.deserved + 1,
-    });
+    this.setData({ postList, pendingVotes });
+
+    try {
+      const response = await signFml({ uid, type });
+      this.setData({
+        postList: this.data.postList.map((item) =>
+          item.uid === uid
+            ? { ...item, agreeCount: response.data.agreeCount, deserved: response.data.deserved }
+            : item,
+        ),
+      });
+    } catch {
+      this.setData({
+        postList: this.data.postList.map((item) =>
+          item.uid === uid
+            ? { ...item, agreeCount: original.agreeCount, deserved: original.deserved }
+            : item,
+        ),
+      });
+      wx.showToast({ title: "互动未同步，已撤销", icon: "none" });
+    } finally {
+      const nextPending = { ...this.data.pendingVotes };
+      delete nextPending[uid];
+      this.setData({ pendingVotes: nextPending });
+    }
   },
 
   onShareAppMessage() {
-    return {};
+    return { title: "煤区｜今天的人生也很有戏" };
   },
 });

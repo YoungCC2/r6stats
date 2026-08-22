@@ -1,0 +1,7 @@
+.tab-shell { position: fixed; right: 0; bottom: 0; left: 0; z-index: 999; display: flex; gap: 14rpx; padding: 14rpx 24rpx calc(14rpx + env(safe-area-inset-bottom)); border-top: 1rpx solid #26313d; background: rgba(8, 11, 15, 0.98); }
+.tab-item { position: relative; display: flex; flex: 1; align-items: center; justify-content: center; gap: 18rpx; min-height: 82rpx; color: #75808d; border: 1rpx solid #26313d; background: #0e141b; clip-path: polygon(0 0, calc(100% - 18rpx) 0, 100% 18rpx, 100% 100%, 12rpx 100%, 0 calc(100% - 12rpx)); }
+.tab-item--active { color: #080b0f; border-color: #f6e652; background: #f6e652; }
+.tab-item__icon { font-size: 38rpx; font-weight: 900; }
+.tab-item__copy { display: flex; flex-direction: column; }
+.tab-item__label { font-size: 24rpx; font-weight: 800; }
+.tab-item__code { font-family: monospace; font-size: 16rpx; letter-spacing: 3rpx; opacity: 0.72; }

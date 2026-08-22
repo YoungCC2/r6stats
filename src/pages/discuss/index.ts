@@ -1,24 +1,32 @@
 import { fetchImgList } from "@/utils/api";
+import { mergeUnique, splitColumns, totalPages } from "@/utils/paging";
 import {
-  calcTotalPage,
-  type ImgItem,
-  type ImgType,
+  PAGE_SIZE,
   STATIC_BASE,
+  type ImageViewItem,
+  type ImgType,
 } from "@/types/fml";
 
-const SUBSCRIBE_TMPL_ID = "ux04SdZ12W-RMuB8frpfiKYuntf-jzfcqYvTOZ-iRQ8";
+const withSource = (link: string): ImageViewItem => ({
+  link,
+  src: `${STATIC_BASE}/${link.replace(/^\//, "")}`,
+});
 
 Page({
   data: {
-    imgList: [] as ImgItem[],
+    imgList: [] as ImageViewItem[],
+    leftImages: [] as ImageViewItem[],
+    rightImages: [] as ImageViewItem[],
     imgType: "bt" as ImgType,
     page: 1,
     totalPage: 0,
-    staticBase: STATIC_BASE,
+    state: "loading" as "loading" | "ready" | "error",
+    loadingMore: false,
+    errorImages: {} as Record<string, boolean>,
   },
 
-  onLoad() {
-    this.loadList(1, false);
+  async onLoad() {
+    await this.loadList(1, false);
   },
 
   async onPullDownRefresh() {
@@ -27,43 +35,68 @@ Page({
   },
 
   async onReachBottom() {
-    const { page, totalPage } = this.data;
-    if (page >= totalPage) return;
+    const { page, totalPage, loadingMore } = this.data;
+    if (loadingMore || page >= totalPage) return;
     await this.loadList(page + 1, true);
   },
 
   async loadList(page: number, append: boolean) {
+    if (!append && this.data.imgList.length === 0) this.setData({ state: "loading" });
+    if (append) this.setData({ loadingMore: true });
     try {
-      const { imgType } = this.data;
-      const res = await fetchImgList(page, imgType);
+      const response = await fetchImgList(page, this.data.imgType);
+      const incoming = response.data.list.map((item) => withSource(item.link));
+      const imgList = append
+        ? mergeUnique(this.data.imgList, incoming, (item) => item.link)
+        : incoming;
+      const columns = splitColumns(imgList);
       this.setData({
-        imgList: append ? [...this.data.imgList, ...res.data.list] : res.data.list,
+        imgList,
+        leftImages: columns.left,
+        rightImages: columns.right,
         page,
-        totalPage: calcTotalPage(res.data.total),
+        totalPage: totalPages(response.data.total, response.data.size || PAGE_SIZE),
+        state: "ready",
       });
     } catch {
-      // http 层已 toast
+      if (this.data.imgList.length === 0) this.setData({ state: "error" });
+      wx.showToast({ title: "图像链路中断", icon: "none" });
+    } finally {
+      this.setData({ loadingMore: false });
     }
   },
 
-  handleTabChange(e: WechatMiniprogram.CustomEvent) {
-    const imgType = e.detail.value as ImgType;
+  changeType(event: WechatMiniprogram.TouchEvent) {
+    const imgType = event.currentTarget.dataset.type as ImgType;
     if (imgType === this.data.imgType) return;
-
-    wx.requestSubscribeMessage({
-      tmplIds: [SUBSCRIBE_TMPL_ID],
+    this.setData({
+      imgType,
+      imgList: [],
+      leftImages: [],
+      rightImages: [],
+      page: 1,
+      totalPage: 0,
+      state: "loading",
+      errorImages: {},
     });
-
-    this.setData({ imgType, page: 1, totalPage: 0, imgList: [] });
     this.loadList(1, false);
   },
 
-  handlePreview(e: WechatMiniprogram.TouchEvent) {
-    const src = e.currentTarget.dataset.src as string;
-    wx.previewImage({ urls: [src] });
+  retry() {
+    this.loadList(1, false);
+  },
+
+  handlePreview(event: WechatMiniprogram.TouchEvent) {
+    const current = event.currentTarget.dataset.src as string;
+    wx.previewImage({ current, urls: this.data.imgList.map((item) => item.src) });
+  },
+
+  handleImageError(event: WechatMiniprogram.CustomEvent) {
+    const link = event.currentTarget.dataset.link as string;
+    this.setData({ errorImages: { ...this.data.errorImages, [link]: true } });
   },
 
   onShareAppMessage() {
-    return {};
+    return { title: "煤图｜捕获今日份荒诞信号" };
   },
 });
