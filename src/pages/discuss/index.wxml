@@ -21,18 +21,18 @@
     </view>
   </view>
 
-  <view wx:elif="{{state === 'error'}}" class="gallery-state">
+  <view wx:if="{{state === 'error'}}" class="gallery-state">
     <view class="gallery-state__code">IMAGE_STREAM_OFFLINE</view>
     <view class="gallery-state__title">视觉档案暂时不可用</view>
     <button class="cyber-button" bindtap="retry">重新连接</button>
   </view>
 
-  <view wx:elif="{{imgList.length === 0}}" class="gallery-state">
+  <view wx:if="{{state === 'ready' && imgList.length === 0}}" class="gallery-state">
     <view class="gallery-state__code">ARCHIVE_EMPTY</view>
     <view class="gallery-state__title">该频道暂无图像</view>
   </view>
 
-  <view wx:else class="gallery-grid">
+  <view wx:if="{{state === 'ready' && imgList.length > 0}}" class="gallery-grid">
     <view class="gallery-column">
       <view wx:for="{{leftImages}}" wx:key="link" class="image-card" data-src="{{item.src}}" bindtap="handlePreview">
         <image wx:if="{{!errorImages[item.link]}}" class="image-card__image" mode="widthFix" src="{{item.src}}" lazy-load data-link="{{item.link}}" binderror="handleImageError" />
@@ -50,7 +50,7 @@
   </view>
 
   <view wx:if="{{loadingMore}}" class="gallery-footer">FETCHING IMAGE PACKET...</view>
-  <view wx:elif="{{state === 'ready' && imgList.length > 0 && page >= totalPage}}" class="gallery-footer">— ARCHIVE COMPLETE —</view>
+  <view wx:if="{{!loadingMore && state === 'ready' && imgList.length > 0 && page >= totalPage}}" class="gallery-footer">— ARCHIVE COMPLETE —</view>
 </view>
 
 <back-to-top wx:if="{{imgList.length > 6}}" />

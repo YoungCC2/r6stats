@@ -29,6 +29,10 @@ Page({
     await this.loadList(1, false);
   },
 
+  onShow() {
+    this.getTabBar?.()?.setData({ current: "/pages/discuss/index" });
+  },
+
   async onPullDownRefresh() {
     await this.loadList(1, false);
     wx.stopPullDownRefresh();

@@ -18,6 +18,10 @@ Page({
     await this.loadList(1, false);
   },
 
+  onShow() {
+    this.getTabBar?.()?.setData({ current: "/pages/index/index" });
+  },
+
   async onPullDownRefresh() {
     await this.loadList(1, false);
     wx.stopPullDownRefresh();

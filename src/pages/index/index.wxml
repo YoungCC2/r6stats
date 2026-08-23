@@ -17,43 +17,45 @@
     </view>
   </view>
 
-  <view wx:elif="{{state === 'error'}}" class="system-state">
+  <view wx:if="{{state === 'error'}}" class="system-state">
     <view class="system-state__code">ERR_CONNECTION</view>
     <view class="system-state__title">数据链路暂时中断</view>
     <view class="system-state__hint">检查网络后重新建立连接</view>
     <button class="cyber-button" bindtap="retry">重新连接</button>
   </view>
 
-  <view wx:elif="{{postList.length === 0}}" class="system-state">
+  <view wx:if="{{state === 'ready' && postList.length === 0}}" class="system-state">
     <view class="system-state__code">NO_SIGNAL</view>
     <view class="system-state__title">当前没有新的煤讯</view>
   </view>
 
-  <block wx:else wx:for="{{postList}}" wx:key="uid" wx:for-item="item" wx:for-index="index">
-    <view class="fml-card">
-      <view class="card-meta">
-        <text class="card-meta__sequence">#{{index + 1}}</text>
-        <text class="card-meta__author">BY {{item.author || 'ANONYMOUS'}}</text>
-        <text class="card-meta__time">{{item.createtime}}</text>
+  <block wx:if="{{state === 'ready' && postList.length > 0}}">
+    <block wx:for="{{postList}}" wx:key="uid" wx:for-item="item" wx:for-index="index">
+      <view class="fml-card">
+        <view class="card-meta">
+          <text class="card-meta__sequence">#{{index + 1}}</text>
+          <text class="card-meta__author">BY {{item.author || 'ANONYMOUS'}}</text>
+          <text class="card-meta__time">{{item.createtime}}</text>
+        </view>
+        <view class="card-content">{{item.content}}</view>
+        <view class="reaction-grid">
+          <button class="reaction reaction--cyan {{pendingVotes[item.uid] ? 'reaction--pending' : ''}}" data-uid="{{item.uid}}" bindtap="handleAgree" aria-label="喜闻乐见 {{item.agreeCount}}">
+            <text class="reaction__label">喜闻乐见</text>
+            <text class="reaction__code">LOL</text>
+            <text class="reaction__count">{{item.agreeCount}}</text>
+          </button>
+          <button class="reaction reaction--yellow {{pendingVotes[item.uid] ? 'reaction--pending' : ''}}" data-uid="{{item.uid}}" bindtap="handleDeserve" aria-label="该 {{item.deserved}}">
+            <text class="reaction__label">该！</text>
+            <text class="reaction__code">DESERVED</text>
+            <text class="reaction__count">{{item.deserved}}</text>
+          </button>
+        </view>
       </view>
-      <view class="card-content">{{item.content}}</view>
-      <view class="reaction-grid">
-        <button class="reaction reaction--cyan {{pendingVotes[item.uid] ? 'reaction--pending' : ''}}" data-uid="{{item.uid}}" bindtap="handleAgree" aria-label="喜闻乐见 {{item.agreeCount}}">
-          <text class="reaction__label">喜闻乐见</text>
-          <text class="reaction__code">LOL</text>
-          <text class="reaction__count">{{item.agreeCount}}</text>
-        </button>
-        <button class="reaction reaction--yellow {{pendingVotes[item.uid] ? 'reaction--pending' : ''}}" data-uid="{{item.uid}}" bindtap="handleDeserve" aria-label="该 {{item.deserved}}">
-          <text class="reaction__label">该！</text>
-          <text class="reaction__code">DESERVED</text>
-          <text class="reaction__count">{{item.deserved}}</text>
-        </button>
-      </view>
-    </view>
+    </block>
   </block>
 
   <view wx:if="{{loadingMore}}" class="feed-footer">LOADING NEXT PACKET...</view>
-  <view wx:elif="{{state === 'ready' && postList.length > 0 && page >= totalPage}}" class="feed-footer">— END OF TRANSMISSION —</view>
+  <view wx:if="{{!loadingMore && state === 'ready' && postList.length > 0 && page >= totalPage}}" class="feed-footer">— END OF TRANSMISSION —</view>
 </view>
 
 <back-to-top wx:if="{{postList.length > 3}}" />
